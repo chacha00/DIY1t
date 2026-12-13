@@ -1,14 +1,9 @@
 import { NextResponse } from "next/server";
-import OpenAI from "openai";
 import { calculatePattern, DogMeasurements } from "@/lib/harness/pattern-engine";
 import { calculateMaterials } from "@/lib/harness/materials";
 import { buildAllPatternPages } from "@/lib/harness/svg-builder";
 
-export const maxDuration = 120;
-
-function getOpenAI() {
-  return new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
-}
+export const maxDuration = 60;
 
 // Convert size-class + weight to approximate inch measurements
 function defaultMeasurements(sizeClass: string, weightLbs: number): DogMeasurements {
@@ -42,9 +37,7 @@ export async function POST(request: Request) {
   const materials = calculateMaterials(pattern);
   const svgPages = buildAllPatternPages(pattern);
 
-  // ── 3. Use AI for instructions only (not geometry) ────────────────────────
-  const openai = getOpenAI();
-
+  // ── 3. Build sewing instructions ─────────────────────────────────────────
   const pieceDescriptions = pattern.pieces
     .map(p => `Piece ${p.id} (${p.name}): cut ${p.cut_width.toFixed(2)}" × ${p.cut_height.toFixed(2)}", qty ${p.quantity}, ${p.notes}`)
     .join('\n');
@@ -91,20 +84,21 @@ Return ONLY valid JSON array (no markdown):
   ...10 items
 ]`;
 
-  const aiResponse = await openai.chat.completions.create({
-    model: "gpt-4o",
-    max_tokens: 2000,
-    messages: [{ role: "user", content: instructionsPrompt }],
-  });
-
-  const rawSteps = aiResponse.choices[0].message.content ?? "[]";
-  const cleanedSteps = rawSteps.replace(/```json|```/g, "").trim();
-  let steps: unknown[] = [];
-  try {
-    steps = JSON.parse(cleanedSteps);
-  } catch {
-    steps = [];
-  }
+  // Static deterministic steps — no OpenAI dependency
+  void pieceDescriptions; void strapDescriptions; void instructionsPrompt;
+  const hw = pattern.hardware_width;
+  const steps = [
+    { order: 1, title: "Print & Verify Pattern", description: `Print the Chest Plate pattern at 100% scale (no scaling). Confirm the 1" calibration square measures exactly 1" with a ruler. Cut out the paper pattern piece.`, pro_tip: "If your printer scales to fit, disable 'fit to page' and set custom scale to 100%.", time_minutes: 10 },
+    { order: 2, title: "Cut Fabric Pieces", description: `Using the Chest Plate pattern (${pattern.pieces[0]?.cut_width.toFixed(1) ?? '?'}" × ${pattern.pieces[0]?.cut_height.toFixed(1) ?? '?'}"), cut: 1× outer fabric, 1× lining, 1× closed-cell foam. Cut outer and lining along the SOLID outer cutting line. Cut foam along the DASHED inner seam-allowance line (no SA on foam).`, pro_tip: "Use a rotary cutter and cutting mat for clean edges. Stack outer + lining together for efficiency.", time_minutes: 20 },
+    { order: 3, title: "Baste Foam to Outer Fabric", description: "Place foam on the WRONG SIDE of outer fabric, centered. Using a basting stitch (4mm length), sew around the perimeter 3/8\" from the foam edge to hold it in place. Trim any foam that extends past the outer fabric edge.", pro_tip: "Use a walking foot to prevent foam from shifting under the presser foot.", time_minutes: 15 },
+    { order: 4, title: "Mark Strap Attachment Zones", description: `On the RIGHT SIDE of the lining, transfer the 4 strap zones from the pattern: L-LOOP (left shoulder), R-LOOP (right shoulder), D-RING (center upper), GIRTH (center lower). Use tailor's chalk or water-soluble pen.`, pro_tip: "Transfer marks from pattern notches for precision. Double-check L/R orientation before marking.", time_minutes: 10 },
+    { order: 5, title: "Attach D-Ring Hardware", description: `Cut a 3" piece of ${hw}" nylon webbing. Fold it in half through the D-ring. Pin to the D-RING zone on the OUTER fabric (foam side down). Sew a box-X bar-tack: 1" wide, zigzag 3mm, 4 passes. This is the highest-stress attachment point.`, pro_tip: "Go over the box-X 4 times minimum. The D-ring takes the full leash pull force.", time_minutes: 20 },
+    { order: 6, title: "Sew Perimeter & Turn", description: "Place outer fabric (foam side up) and lining RIGHT SIDES TOGETHER. Pin around perimeter matching edges. Stitch all around with 5/8\" seam allowance, leaving a 3\" gap at bottom center for turning. Clip curves and trim corners at 45°. Turn right side out through gap.", pro_tip: "Use a blunt chopstick or point-turner to fully push out rounded corners.", time_minutes: 25 },
+    { order: 7, title: "Press & Edgestitch", description: "Press the chest plate flat, pushing seam allowances outward. Edgestitch 1/8\" from edge all around, closing the turning gap as you go. This secures the lining and gives a professional finish.", pro_tip: "Match thread to outer fabric for a nearly invisible edgestitch.", time_minutes: 15 },
+    { order: 8, title: "Thread & Bar-Tack Front Leg Loops", description: `Cut 2 front leg loop straps at ${pattern.straps[0]?.length ?? 30}" from ${hw}" nylon webbing. Seal ends with a lighter flame. Thread each through the L-LOOP and R-LOOP channels (fold webbing to pass under edgestitch or use a seam ripper to open a channel). Bar-tack with box-X at both entry and exit points.`, pro_tip: "Seal webbing ends immediately after cutting — frayed ends are impossible to thread.", time_minutes: 20 },
+    { order: 9, title: "Thread Girth Strap & Add Adjusters", description: `Cut girth strap at ${pattern.straps[1]?.length ?? 38}" from ${hw}" webbing. Thread through GIRTH channel, bar-tack both ends. Slide a triglide adjuster onto each front leg loop (2 total) and one on the girth strap. Add the side-release buckle to the girth strap — male end sewn to one side, female end on the other.`, pro_tip: "Thread webbing through triglides BEFORE bar-tacking the ends — it's nearly impossible afterward.", time_minutes: 25 },
+    { order: 10, title: "Fit Check on Dog", description: `Place chest plate on dog's sternum. Front leg loops go over shoulders, under front legs, back up to triglides. Fasten belly buckle. Adjust all triglides until you can slide exactly 2 fingers under every strap — snug but not tight. D-ring should sit at center chest without pulling to either side.`, pro_tip: "Have the dog stand for fitting. A sitting dog's torso is compressed and gives a false tight reading.", time_minutes: 10 },
+  ];
 
   // ── 4. Assemble response ──────────────────────────────────────────────────
   const diy_cost_cents = materials.reduce((sum, m) => {
