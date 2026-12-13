@@ -847,9 +847,9 @@ export function HarnessStudio() {
                     body: JSON.stringify(result),
                   });
                   const html = await res.text();
-                  const blob = new Blob([html], { type: "text/html" });
-                  const url = URL.createObjectURL(blob);
-                  window.open(url, "_blank");
+                  document.open();
+                  document.write(html);
+                  document.close();
                 }}
                 className="flex items-center justify-center gap-2 rounded-2xl bg-brand-blue-600 px-6 py-4 font-bold text-white shadow-sm transition-colors hover:bg-brand-blue-700"
               >
