@@ -2,16 +2,17 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Menu, X, Hammer } from "lucide-react";
+import Image from "next/image";
+import { Menu, X } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { LinkButton } from "@/components/ui/Button";
 
 const NAV_LINKS = [
-  { label: "Features", href: "/#features" },
-  { label: "Examples", href: "/#examples" },
-  { label: "Pricing", href: "/pricing" },
+  { label: "Dog Harness", href: "/harness" },
   { label: "Community", href: "/community" },
-  { label: "Blog", href: "/blog" },
+  { label: "Pricing", href: "/pricing" },
+  { label: "FAQ", href: "/faq" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export function Header() {
@@ -22,9 +23,14 @@ export function Header() {
       <div className="glass border-b border-slate-100/80">
         <Container className="flex h-18 items-center justify-between py-3">
           <Link href="/" className="flex items-center gap-2.5">
-            <span className="flex h-10 w-10 items-center justify-center rounded-2xl brand-gradient-bg shadow-soft">
-              <Hammer className="h-5 w-5 text-white" strokeWidth={2.5} />
-            </span>
+            <Image
+              src="/images/logo diy1t.png"
+              alt="DIY1T"
+              width={44}
+              height={44}
+              className="h-11 w-11 object-contain"
+              priority
+            />
             <span className="text-xl font-extrabold tracking-tight text-slate-900">
               DIY1T<span className="text-brand-blue-500">.</span>
             </span>
