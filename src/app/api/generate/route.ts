@@ -251,7 +251,7 @@ export async function POST(request: Request) {
       safety_warnings: generated.safety_warnings ?? [],
       pattern_pieces: generated.pattern_pieces ?? [],
       measurements: generated.measurements ?? [],
-      beginner_tips: (generated as unknown as Record<string, unknown>).beginner_tips ?? [],
+      beginner_tips: generated.beginner_tips ?? [],
       cost_tiers: generated.cost_tiers ?? [],
     },
   });
