@@ -1,7 +1,7 @@
-// True 1:1 scale SVG pattern piece builder
+// True 1:1 scale SVG pattern piece builder — EzyDog chest-plate harness
 // 96px = 1 inch. Letter page usable area: 8" × 10.5"
 
-import { PatternPiece, HarnessPattern, PX_PER_INCH, SEAM_ALLOWANCE, PAGE_W, PAGE_H } from './pattern-engine';
+import { PatternPiece, HarnessPattern, StrapZone, PX_PER_INCH, SEAM_ALLOWANCE, PAGE_W, PAGE_H } from './pattern-engine';
 
 const SA = SEAM_ALLOWANCE;
 const PPI = PX_PER_INCH;
@@ -34,143 +34,109 @@ function notch(x: number, y: number, angle = 0): string {
 }
 
 /** Dimension annotation */
-function dim(x1: number, y1: number, x2: number, y2: number, label: string, offset = 20): string {
+function dim(x1: number, y1: number, x2: number, y2: number, label: string): string {
   const mx = (x1 + x2) / 2;
   const my = (y1 + y2) / 2;
+  const isVertical = Math.abs(x2 - x1) < 1;
   return `
     <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#555" stroke-width="0.75" stroke-dasharray="3,2"/>
-    <line x1="${x1}" y1="${y1 - 5}" x2="${x1}" y2="${y1 + 5}" stroke="#555" stroke-width="0.75"/>
-    <line x1="${x2}" y1="${y2 - 5}" x2="${x2}" y2="${y2 + 5}" stroke="#555" stroke-width="0.75"/>
-    <text x="${mx}" y="${my - 5}" font-family="Arial" font-size="8" text-anchor="middle" fill="#555">${label}</text>
+    <line x1="${x1 - 5}" y1="${y1}" x2="${x1 + 5}" y2="${y1}" stroke="#555" stroke-width="0.75"/>
+    <line x1="${x2 - 5}" y1="${y2}" x2="${x2 + 5}" y2="${y2}" stroke="#555" stroke-width="0.75"/>
+    <text x="${isVertical ? mx - 6 : mx}" y="${isVertical ? my : my - 5}" font-family="Arial" font-size="8"
+      text-anchor="${isVertical ? 'end' : 'middle'}" fill="#555"
+      transform="${isVertical ? `rotate(-90,${mx - 6},${my})` : ''}">${label}</text>
   `;
 }
 
-/** Build Piece A (Back Saddle) SVG page */
-export function buildPieceA(p: PatternPiece, hw: number): string {
+/**
+ * Rounded-rect path helper.
+ * ox,oy = top-left corner in px; w,h in px; r = corner radius in px.
+ */
+function roundedRectPath(ox: number, oy: number, w: number, h: number, r: number): string {
+  return `M ${ox + r},${oy}
+    L ${ox + w - r},${oy}
+    Q ${ox + w},${oy} ${ox + w},${oy + r}
+    L ${ox + w},${oy + h - r}
+    Q ${ox + w},${oy + h} ${ox + w - r},${oy + h}
+    L ${ox + r},${oy + h}
+    Q ${ox},${oy + h} ${ox},${oy + h - r}
+    L ${ox},${oy + r}
+    Q ${ox},${oy} ${ox + r},${oy}
+    Z`;
+}
+
+/** Render one strap attachment zone */
+function strapZone(zone: StrapZone, plateOxPx: number, plateOyPx: number, saPx: number): string {
+  const zx = plateOxPx + saPx + inch(zone.x);
+  const zy = plateOyPx + saPx + inch(zone.y);
+  const zw = inch(zone.w);
+  const zh = inch(zone.h);
+  const lines = zone.label.split('\n');
+  return `
+    <rect x="${zx}" y="${zy}" width="${zw}" height="${zh}"
+      fill="#ddeeff" stroke="#336699" stroke-width="1" stroke-dasharray="4,2"/>
+    <text x="${zx + zw / 2}" y="${zy + zh / 2 - (lines.length > 1 ? 5 : 0)}"
+      font-family="Arial" font-size="7" font-weight="bold" text-anchor="middle" fill="#336699">${lines[0]}</text>
+    ${lines[1] ? `<text x="${zx + zw / 2}" y="${zy + zh / 2 + 7}" font-family="Arial" font-size="7" text-anchor="middle" fill="#336699">${lines[1]}</text>` : ''}
+  `;
+}
+
+/** Build Chest Plate SVG page — the single sewable fabric piece */
+export function buildChestPlate(p: PatternPiece, hw: number): string {
   const cw = inch(p.cut_width);
   const ch = inch(p.cut_height);
   const fw = inch(p.finished_width);
   const fh = inch(p.finished_height);
-  const sa = inch(SA);
+  const saPx = inch(SA);
+  const r = inch(p.corner_radius);
 
-  // Page layout: piece centered with margins
   const pageW = inch(PAGE_W);
   const pageH = inch(PAGE_H);
   const ox = (pageW - cw) / 2;
-  const oy = (pageH - ch) / 2;
+  const oy = (pageH - ch) / 2 + 10; // slight down offset for header room
 
-  // Leg slots
-  const slotW = inch(hw);
-  const slotH = inch(2.5);
-  const slotInset = inch(hw + 0.25) + sa;
-  const slotY = oy + ch - sa - inch(1.5) - slotH;
+  // Outer cutting line path (rounded corners)
+  const outerPath = roundedRectPath(ox, oy, cw, ch, r);
+  // Inner seam allowance path (rounded corners, inset by SA)
+  const innerPath = roundedRectPath(ox + saPx, oy + saPx, fw, fh, Math.max(0, r - saPx));
 
-  return buildPage(`Piece A – Back Saddle Panel`, `Cut 2 (1 main fabric + 1 lining) | Cut 1 foam (NO seam allowance)`, `
-    <!-- Cutting line (outer solid) -->
-    <rect x="${ox}" y="${oy}" width="${cw}" height="${ch}" fill="none" stroke="#000" stroke-width="2"/>
+  // Strap zones
+  const zones = (p.strap_zones ?? []).map(z => strapZone(z, ox, oy, saPx)).join('');
 
-    <!-- Seam allowance dashed inner line -->
-    <rect x="${ox + sa}" y="${oy + sa}" width="${fw}" height="${fh}" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="8,4"/>
+  return buildPage(
+    `Piece A — Chest Plate`,
+    `Cut 1 outer fabric + 1 lining WITH 5/8" SA  |  Cut 1 foam WITHOUT SA  |  Round all corners ${p.corner_radius}"`,
+    `
+    <!-- Outer cutting line (solid, thick) -->
+    <path d="${outerPath}" fill="none" stroke="#000" stroke-width="2.5"/>
 
-    <!-- Leg slot openings -->
-    <rect x="${ox + slotInset}" y="${slotY}" width="${slotW}" height="${slotH}" fill="#eee" stroke="#000" stroke-width="1.5"/>
-    <text x="${ox + slotInset + slotW / 2}" y="${slotY + slotH / 2 + 4}" font-family="Arial" font-size="8" text-anchor="middle">LEG SLOT L</text>
-
-    <rect x="${ox + cw - slotInset - slotW}" y="${slotY}" width="${slotW}" height="${slotH}" fill="#eee" stroke="#000" stroke-width="1.5"/>
-    <text x="${ox + cw - slotInset - slotW / 2}" y="${slotY + slotH / 2 + 4}" font-family="Arial" font-size="8" text-anchor="middle">LEG SLOT R</text>
-
-    <!-- Grain line -->
-    ${grainLine(ox + cw / 2, oy + ch / 2, fh * 0.6)}
-
-    <!-- Notches at center top/bottom -->
-    ${notch(ox + cw / 2, oy)}
-    ${notch(ox + cw / 2, oy + ch)}
-
-    <!-- Dimensions -->
-    ${dim(ox, oy + ch + 25, ox + cw, oy + ch + 25, `CUT ${p.cut_width.toFixed(2)}"  (fin. ${p.finished_width.toFixed(2)}")`)}
-    ${dim(ox + cw + 25, oy, ox + cw + 25, oy + ch, `CUT ${p.cut_height.toFixed(2)}"  (fin. ${p.finished_height.toFixed(2)}")`)}
+    <!-- Seam allowance inner dashed line -->
+    <path d="${innerPath}" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="8,4"/>
 
     <!-- SA label -->
-    <text x="${ox + sa + 4}" y="${oy + sa - 4}" font-family="Arial" font-size="8" fill="#444">⅝" SA</text>
+    <text x="${ox + saPx + 4}" y="${oy + saPx - 4}" font-family="Arial" font-size="8" fill="#444">⅝" SA</text>
+
+    <!-- Strap attachment zones -->
+    ${zones}
+
+    <!-- Grain line (vertical center) -->
+    ${grainLine(ox + cw / 2, oy + ch / 2, fh * 0.55)}
+
+    <!-- Center top notch (aligns chest plate center with dog spine) -->
+    ${notch(ox + cw / 2, oy)}
+    <!-- Center bottom notch -->
+    ${notch(ox + cw / 2, oy + ch, 180)}
+
+    <!-- Dimension lines -->
+    ${dim(ox, oy + ch + 28, ox + cw, oy + ch + 28,
+      `CUT ${p.cut_width.toFixed(2)}"  (fin. ${p.finished_width.toFixed(2)}")`)}
+    ${dim(ox + cw + 28, oy, ox + cw + 28, oy + ch,
+      `CUT ${p.cut_height.toFixed(2)}"  (fin. ${p.finished_height.toFixed(2)}")`)}
+
+    <!-- Hardware width reference -->
+    <text x="${ox + cw / 2}" y="${oy + ch / 2 + 32}" font-family="Arial" font-size="8" text-anchor="middle" fill="#888">Webbing width: ${hw}"</text>
 
     ${calibrationSquare(10, 10)}
-  `, pageW, pageH);
-}
-
-/** Build Piece B (Chest Plate trapezoid) SVG page */
-export function buildPieceB(p: PatternPiece, _hw: number): string {
-  const { top, bottom, height } = p.trapezoid!;
-  const sa = SA;
-
-  const cutTop = inch(top + 2 * sa);
-  const cutBottom = inch(bottom + 2 * sa);
-  const cutH = inch(height + 2 * sa);
-
-  const pageW = inch(PAGE_W);
-  const pageH = inch(PAGE_H);
-  const ox = (pageW - cutBottom) / 2;
-  const oy = (pageH - cutH) / 2;
-
-  // Trapezoid points (outer cutting line)
-  const sideOffset = (cutBottom - cutTop) / 2;
-  const pts = [
-    [ox + sideOffset, oy],
-    [ox + sideOffset + cutTop, oy],
-    [ox + cutBottom, oy + cutH],
-    [ox, oy + cutH],
-  ].map(([x, y]) => `${x},${y}`).join(' ');
-
-  // Inner SA line
-  const saI = inch(sa);
-  const iPts = [
-    [ox + sideOffset + saI, oy + saI],
-    [ox + sideOffset + cutTop - saI, oy + saI],
-    [ox + cutBottom - saI, oy + cutH - saI],
-    [ox + saI, oy + cutH - saI],
-  ].map(([x, y]) => `${x},${y}`).join(' ');
-
-  return buildPage(`Piece B – Chest Plate`, `Cut 2 (1 main fabric + 1 lining) | Cut 1 foam (NO seam allowance)`, `
-    <!-- Cutting line -->
-    <polygon points="${pts}" fill="none" stroke="#000" stroke-width="2"/>
-
-    <!-- SA inner dashed -->
-    <polygon points="${iPts}" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="8,4"/>
-
-    <!-- Grain line -->
-    ${grainLine(ox + cutBottom / 2, oy + cutH / 2, inch(height) * 0.5)}
-
-    <!-- Center top notch -->
-    ${notch(ox + sideOffset + cutTop / 2, oy)}
-
-    <!-- Dimensions -->
-    ${dim(ox + sideOffset, oy - 20, ox + sideOffset + cutTop, oy - 20, `Top: ${top.toFixed(2)}"`)}
-    ${dim(ox, oy + cutH + 20, ox + cutBottom, oy + cutH + 20, `Bottom: ${bottom.toFixed(2)}"`)}
-
-    <text x="${ox + cutBottom / 2}" y="${oy + cutH / 2 - 15}" font-family="Arial" font-size="8" text-anchor="middle" fill="#444">⅝" SA all edges</text>
-
-    ${calibrationSquare(10, 10)}
-  `, pageW, pageH);
-}
-
-/** Build a simple rect piece (C, D) */
-export function buildRectPiece(p: PatternPiece): string {
-  const cw = inch(p.cut_width);
-  const ch = inch(p.cut_height);
-  const sa = inch(SA);
-  const pageW = inch(PAGE_W);
-  const pageH = inch(PAGE_H);
-  const ox = (pageW - cw) / 2;
-  const oy = (pageH - ch) / 2;
-
-  return buildPage(`Piece ${p.id} – ${p.name}`, `Cut ${p.quantity} from ${p.fabric}`, `
-    <rect x="${ox}" y="${oy}" width="${cw}" height="${ch}" fill="none" stroke="#000" stroke-width="2"/>
-    <rect x="${ox + sa}" y="${oy + sa}" width="${inch(p.finished_width)}" height="${inch(p.finished_height)}" fill="none" stroke="#444" stroke-width="1" stroke-dasharray="8,4"/>
-    ${grainLine(ox + cw / 2, oy + ch / 2, ch * 0.4)}
-    ${dim(ox, oy + ch + 25, ox + cw, oy + ch + 25, `CUT ${p.cut_width.toFixed(2)}"`)}
-    ${dim(ox + cw + 25, oy, ox + cw + 25, oy + ch, `CUT ${p.cut_height.toFixed(2)}"`)}
-    <text x="${ox + sa + 4}" y="${oy + sa - 4}" font-family="Arial" font-size="8" fill="#444">⅝" SA</text>
-    ${calibrationSquare(10, 10)}
-    <text x="${ox + cw / 2}" y="${oy + ch / 2}" font-family="Arial" font-size="10" text-anchor="middle" fill="#888">${p.notes}</text>
   `, pageW, pageH);
 }
 
@@ -199,12 +165,8 @@ export function buildAllPatternPages(pattern: HarnessPattern): { id: string; lab
   const hw = pattern.hardware_width;
 
   for (const piece of pattern.pieces) {
-    if (piece.id === 'A') {
-      pages.push({ id: 'A', label: 'Piece A – Back Saddle', svg: buildPieceA(piece, hw) });
-    } else if (piece.id === 'B') {
-      pages.push({ id: 'B', label: 'Piece B – Chest Plate', svg: buildPieceB(piece, hw) });
-    } else {
-      pages.push({ id: piece.id, label: `Piece ${piece.id} – ${piece.name}`, svg: buildRectPiece(piece) });
+    if (piece.shape === 'rect_rounded') {
+      pages.push({ id: piece.id, label: `Piece ${piece.id} — ${piece.name}`, svg: buildChestPlate(piece, hw) });
     }
   }
   return pages;

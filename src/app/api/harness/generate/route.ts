@@ -54,7 +54,10 @@ export async function POST(request: Request) {
     .join('\n');
 
   const instructionsPrompt = `You are an expert sewing instructor specializing in dog harness construction.
-Write step-by-step sewing instructions for a step-in vest-style dog harness using THESE EXACT pattern pieces:
+Write step-by-step sewing instructions for an EzyDog-style chest-plate harness using THESE EXACT pattern pieces:
+
+HARNESS STYLE: EzyDog chest-plate / sternum-panel style.
+ONE sewable fabric piece (chest plate). Nylon webbing straps only — NO additional fabric pattern pieces.
 
 PATTERN PIECES:
 ${pieceDescriptions}
@@ -62,13 +65,25 @@ ${pieceDescriptions}
 STRAPS (cut from ${pattern.hardware_width}" nylon webbing — no SA):
 ${strapDescriptions}
 
-HARDWARE: ${pattern.hardware_width}" side-release buckles ×2, triglide adjusters ×4, D-ring ×1
+HARDWARE: ${pattern.hardware_width}" side-release buckle ×1, triglide adjusters ×3, D-ring ×1
 
 DOG: ${measurements.dog_weight_lbs} lb ${pattern.size_label}-size dog
 CHEST: ${measurements.chest_girth}", NECK: ${measurements.neck_girth}", BACK: ${measurements.back_length}"
 
-Write exactly 10 steps. Each step must reference the ACTUAL piece letters (A, B, C, D) and actual measurements above.
-Include: sewing order, stitch type, stitch length, any topstitching, foam insertion timing, hardware threading, fit check.
+Write exactly 10 steps. Steps must reflect chest-plate style construction:
+1. Cut outer fabric, lining, foam to pattern dimensions
+2. Baste foam to wrong side of outer fabric
+3. Mark and bar-tack webbing channel zones (L-LOOP, R-LOOP, D-RING, GIRTH)
+4. Layer outer + lining right-sides-together, stitch around perimeter leaving gap
+5. Trim corners/curves, turn right side out, press, edgestitch closed
+6. Thread front leg loop straps through L-LOOP and R-LOOP channels, bar-tack
+7. Thread girth strap through GIRTH channel, bar-tack
+8. Attach D-ring at D-RING zone with bar-tack box-X
+9. Add triglide adjusters to each front leg loop and girth strap
+10. Fit check on dog — 2-finger clearance, adjust triglides
+
+Each step must reference actual measurements and actual piece name (Piece A – Chest Plate).
+Include: stitch type, stitch length, bar-tack width, foam handling, fit check.
 
 Return ONLY valid JSON array (no markdown):
 [
@@ -98,7 +113,7 @@ Return ONLY valid JSON array (no markdown):
   }, 0) || 2800;
 
   const result = {
-    title: `Step-In Dog Harness Pattern — Size ${pattern.size_label}`,
+    title: `EzyDog-Style Chest Plate Harness Pattern — Size ${pattern.size_label}`,
     difficulty: measurements.dog_weight_lbs > 50 ? "intermediate" : "beginner",
     estimated_cost_cents: diy_cost_cents,
     retail_price_cents: 5500,
@@ -173,9 +188,9 @@ Return ONLY valid JSON array (no markdown):
       { label: "Seam Allowance", value: "0.625", unit: "in", notes: "5/8\" included in all cut dimensions" },
     ],
 
-    assembly_overview: `This step-in vest harness uses 4 fabric pieces plus nylon webbing. The Back Saddle (Piece A) is the main body panel; the dog steps their front legs through the two slots. The Chest Plate (Piece B) covers the chest and connects to the saddle via shoulder straps. All pieces are layered: outer fabric + ByAnnie foam + lining, sewn and turned before assembly.`,
+    assembly_overview: `This EzyDog-style chest-plate harness uses ONE sewable fabric piece plus nylon webbing straps. The Chest Plate (Piece A) is a padded rounded-rectangle panel that sits on the dog's sternum. Two front leg loop straps pass through channels on each side of the plate, loop around the front legs, and adjust with triglides. One girth strap passes through a channel at the bottom of the plate, wraps under the belly, and closes with a side-release buckle. A D-ring on the plate's upper center provides the leash attachment point. Construction: outer fabric + closed-cell foam + lining, sewn and turned right-side-out before strap attachment.`,
 
-    construction_notes: `Use a walking foot for even feeding through foam layers. All hardware connections require a box-X stitch sewn twice. The D-ring tab on the back saddle is the highest-stress point — use heavy-duty thread and backstitch generously.`,
+    construction_notes: `Use a walking foot for even feeding through foam layers. All strap channels require a box-X (bar-tack) stitch at both entry and exit points — go over each one twice with heavy-duty thread. The D-ring zone is the highest-stress point; reinforce with 3 rows of bar-tacking. Round all corners of foam to avoid bunching at seams.`,
   };
 
   return NextResponse.json(result);

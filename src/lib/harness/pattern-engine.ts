@@ -1,4 +1,5 @@
-// Deterministic dog harness pattern engine
+// Deterministic dog harness pattern engine — EzyDog chest-plate style
+// ONE sewable fabric piece (chest plate) + nylon webbing straps only
 // All measurements in inches. SVG uses 96px = 1 inch.
 
 export const PX_PER_INCH = 96;
@@ -14,18 +15,28 @@ export interface DogMeasurements {
   dog_weight_lbs: number;
 }
 
+export interface StrapZone {
+  label: string;
+  x: number;   // from left edge of FINISHED plate, inches
+  y: number;   // from top edge of FINISHED plate, inches
+  w: number;   // zone width, inches
+  h: number;   // zone height, inches
+}
+
 export interface PatternPiece {
   id: string;
   name: string;
   quantity: number;
   fabric: string;
-  cut_width: number;   // inches including SA
-  cut_height: number;  // inches including SA
+  cut_width: number;      // inches including SA
+  cut_height: number;     // inches including SA
   finished_width: number;
   finished_height: number;
+  corner_radius: number;  // inches (0 = square corners)
   notes: string;
-  shape: 'rect' | 'trapezoid' | 'strap';
+  shape: 'rect' | 'rect_rounded' | 'trapezoid' | 'strap';
   trapezoid?: { top: number; bottom: number; height: number };
+  strap_zones?: StrapZone[];
 }
 
 export interface HarnessPattern {
@@ -65,119 +76,129 @@ function hardwareWidth(weight: number): number {
   return 1.75;
 }
 
+function round2(n: number) { return Math.round(n * 100) / 100; }
+
 export function calculatePattern(m: DogMeasurements): HarnessPattern {
   const hw = hardwareWidth(m.dog_weight_lbs);
+  const sa = SEAM_ALLOWANCE;
 
-  // ── Piece A: Back Saddle Panel ───────────────────────────────────────────
-  // Finished size: shoulder_width + 1" ease × back_length × 0.55
-  const saddleFinW = m.shoulder_width + 1.0;
-  const saddleFinH = m.back_length * 0.55;
-  const saddleCutW = saddleFinW + 2 * SEAM_ALLOWANCE;
-  const saddleCutH = saddleFinH + 2 * SEAM_ALLOWANCE;
+  // ── Chest Plate dimensions ───────────────────────────────────────────────
+  // The plate sits on the dog's sternum between the front legs.
+  // Width spans the chest between the front leg straps.
+  //   plateFinW = neck_girth × 0.21 (the sternum width is ~21% of neck girth)
+  //   minimum 3" for small dogs
+  const plateFinW = round2(Math.max(3.0, m.neck_girth * 0.21));
 
-  // ── Piece B: Chest Plate ─────────────────────────────────────────────────
-  // Trapezoid: top width = saddle × 0.70, bottom = top × 1.25, height = max(3", neck × 0.22)
-  const cpTop = saddleFinW * 0.70;
-  const cpBottom = cpTop * 1.25;
-  const cpHeight = Math.max(3.0, m.neck_girth * 0.22);
-  const cpCutTop = cpTop + 2 * SEAM_ALLOWANCE;
-  const cpCutBottom = cpBottom + 2 * SEAM_ALLOWANCE;
-  const cpCutH = cpHeight + 2 * SEAM_ALLOWANCE;
+  // Height covers the sternum from shoulder junction down to belly strap.
+  //   plateFinH = chest_girth × 0.23
+  //   minimum 5" for small dogs
+  const plateFinH = round2(Math.max(5.0, m.chest_girth * 0.23));
 
-  // ── Piece C: Belly Strap Connector Tab (×2) ──────────────────────────────
-  const tabFinW = hw + 0.5;
-  const tabFinH = 4.0;
-  const tabCutW = tabFinW + 2 * SEAM_ALLOWANCE;
-  const tabCutH = tabFinH + 2 * SEAM_ALLOWANCE;
+  const plateCutW = round2(plateFinW + 2 * sa);
+  const plateCutH = round2(plateFinH + 2 * sa);
+  const cornerRadius = 0.5; // inch — matches EzyDog rounded corners
 
-  // ── Piece D: D-Ring Leash Tab (×1) ───────────────────────────────────────
-  const dFinW = hw + 0.5;
-  const dFinH = 3.0;
-  const dCutW = dFinW + 2 * SEAM_ALLOWANCE;
-  const dCutH = dFinH + 2 * SEAM_ALLOWANCE;
+  // ── Strap attachment zones on the finished plate ─────────────────────────
+  // These are marked areas where webbing is stitched to the fabric.
+  // All positions relative to finished-piece top-left corner.
+  const zoneW = round2(hw + 0.25);   // webbing width + 1/4" clearance
+  const zoneH = round2(hw + 0.5);    // channel height for webbing to pass through
+
+  const strapZones: StrapZone[] = [
+    {
+      label: 'L-LOOP\n(Left Front Leg)',
+      x: 0,
+      y: round2((plateFinH - zoneH) / 2 - 0.5),
+      w: zoneW,
+      h: zoneH,
+    },
+    {
+      label: 'R-LOOP\n(Right Front Leg)',
+      x: round2(plateFinW - zoneW),
+      y: round2((plateFinH - zoneH) / 2 - 0.5),
+      w: zoneW,
+      h: zoneH,
+    },
+    {
+      label: 'D-RING\n(Leash)',
+      x: round2((plateFinW - zoneW) / 2),
+      y: round2(plateFinH * 0.22),
+      w: zoneW,
+      h: zoneH,
+    },
+    {
+      label: 'GIRTH\n(Belly Strap)',
+      x: round2((plateFinW - zoneW) / 2),
+      y: round2(plateFinH - zoneH - 0.25),
+      w: zoneW,
+      h: zoneH,
+    },
+  ];
 
   const pieces: PatternPiece[] = [
     {
       id: 'A',
-      name: 'Back Saddle Panel',
-      quantity: 2,
-      fabric: 'Main fabric + lining (cut 1 each)',
-      cut_width: saddleCutW,
-      cut_height: saddleCutH,
-      finished_width: saddleFinW,
-      finished_height: saddleFinH,
-      notes: `Cut 1 main fabric, 1 lining, 1 foam (no SA on foam). Mark leg-slot positions: ${(hw + 0.25).toFixed(2)}" from side edges, ${(1.5).toFixed(2)}" from bottom edge. Slot size: ${hw.toFixed(2)}" × 2.5"`,
-      shape: 'rect',
-    },
-    {
-      id: 'B',
       name: 'Chest Plate',
-      quantity: 2,
-      fabric: 'Main fabric + lining (cut 1 each)',
-      cut_width: cpCutBottom,
-      cut_height: cpCutH,
-      finished_width: cpBottom,
-      finished_height: cpHeight,
-      notes: `Trapezoid: top ${cpTop.toFixed(2)}", bottom ${cpBottom.toFixed(2)}", height ${cpHeight.toFixed(2)}". Cut 1 main, 1 lining, 1 foam (no SA on foam).`,
-      shape: 'trapezoid',
-      trapezoid: { top: cpTop, bottom: cpBottom, height: cpHeight },
-    },
-    {
-      id: 'C',
-      name: 'Belly Strap Connector Tab',
-      quantity: 2,
-      fabric: 'Main fabric',
-      cut_width: tabCutW,
-      cut_height: tabCutH,
-      finished_width: tabFinW,
-      finished_height: tabFinH,
-      notes: `Fold in half lengthwise around ${hw}" triglide or D-ring. Stitch box-X to secure.`,
-      shape: 'rect',
-    },
-    {
-      id: 'D',
-      name: 'D-Ring Leash Tab',
-      quantity: 1,
-      fabric: 'Main fabric (double layer)',
-      cut_width: dCutW,
-      cut_height: dCutH,
-      finished_width: dFinW,
-      finished_height: dFinH,
-      notes: `Double-layer reinforcement tab for D-ring attachment. Stitch box-X through all layers.`,
-      shape: 'rect',
+      quantity: 3,
+      fabric: 'Main fabric (outer) × 1 | Lining fabric × 1 | Closed-cell foam × 1',
+      cut_width: plateCutW,
+      cut_height: plateCutH,
+      finished_width: plateFinW,
+      finished_height: plateFinH,
+      corner_radius: cornerRadius,
+      notes:
+        `Finished: ${plateFinW.toFixed(2)}" W × ${plateFinH.toFixed(2)}" H | ` +
+        `Cut outer and lining WITH 5/8" seam allowance (${plateCutW.toFixed(2)}" × ${plateCutH.toFixed(2)}"). ` +
+        `Cut foam WITHOUT seam allowance (${plateFinW.toFixed(2)}" × ${plateFinH.toFixed(2)}"). ` +
+        `Round all corners ${cornerRadius}" radius. ` +
+        `Marked zones show where webbing straps are stitched. ` +
+        `Stitch box-X (1/4" × stitch box) at each strap zone.`,
+      shape: 'rect_rounded',
+      strap_zones: strapZones,
     },
   ];
 
-  // ── Strap Cuts (webbing — no seam allowance) ──────────────────────────────
-  // Neck straps (×2): go from chest plate, over shoulders, to saddle sides
-  const neckStrapL = (m.neck_girth / 2) + m.shoulder_width * 0.4 + 10; // extra for buckle/adjustment
-  // Belly straps (×2): around belly to close the harness
-  const bellyStrapL = (m.chest_girth / 2) + 12;
+  // ── Strap Cuts (nylon webbing — no seam allowance) ───────────────────────
+  // Front Leg Loops (×2): encircle each front leg, attach at L-LOOP and R-LOOP zones.
+  //   loop circumference ≈ neck_girth × 0.55 (leg circumference is ~55% of neck girth)
+  //   shoulder crossing ≈ shoulder_width × 0.9
+  //   extra for adjustment + hardware fold-backs: +14"
+  const frontLegLoopL = round2((m.neck_girth * 0.55) + (m.shoulder_width * 0.9) + 14);
+
+  // Girth Strap (×1): wraps under belly, clicks under dog, attaches at GIRTH zone.
+  //   full belly circumference + 12" for adjustment + hardware fold-backs
+  const girthStrapL = round2(m.chest_girth + 12);
 
   const straps: StrapCuts[] = [
     {
-      name: 'Shoulder/Neck Strap',
+      name: 'Front Leg Loop Strap',
       quantity: 2,
       width: hw,
-      length: parseFloat(neckStrapL.toFixed(1)),
-      note: 'Cut from nylon webbing. Melt ends to prevent fraying.',
+      length: frontLegLoopL,
+      note:
+        `Cut 2 from ${hw}" nylon webbing. Each passes through L-LOOP or R-LOOP zone on chest plate. ` +
+        `Loops around front leg from above shoulder, back under armpit, through triglide for size adjustment. ` +
+        `Melt both ends with lighter to prevent fraying.`,
     },
     {
-      name: 'Belly/Chest Strap',
-      quantity: 2,
+      name: 'Girth / Belly Strap',
+      quantity: 1,
       width: hw,
-      length: parseFloat(bellyStrapL.toFixed(1)),
-      note: 'Cut from nylon webbing. Melt ends. Threaded through triglide for adjustment.',
+      length: girthStrapL,
+      note:
+        `Cut 1 from ${hw}" nylon webbing. Passes through GIRTH zone on chest plate. ` +
+        `Wraps under dog's belly and clips with side-release buckle. ` +
+        `Thread one end through triglide for adjustment before clipping. ` +
+        `Melt both ends with lighter to prevent fraying.`,
     },
   ];
 
   // ── Hardware ──────────────────────────────────────────────────────────────
   const hwStr = `${hw}"`;
   const hardware: HardwareList[] = [
-    { name: 'Side-Release Buckle', size: hwStr, quantity: 2 },
-    { name: 'Triglide / Slide Adjuster', size: hwStr, quantity: 4 },
-    { name: 'D-Ring (welded)', size: hwStr, quantity: 1 },
-    { name: 'Swivel Snap Hook (optional leash attachment upgrade)', size: hwStr, quantity: 1 },
+    { name: 'Side-Release Buckle', size: hwStr, quantity: 1 },
+    { name: 'Triglide / Slide Adjuster', size: hwStr, quantity: 3 },
+    { name: 'D-Ring (welded, 2" opening)', size: hwStr, quantity: 1 },
   ];
 
   return {
