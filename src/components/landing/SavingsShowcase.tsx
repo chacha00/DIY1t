@@ -1,9 +1,9 @@
 const ITEMS = [
-  { name: "Dog Harness", emoji: "🦺", retail: 65, diy: 14 },
-  { name: "Dog Bed", emoji: "🛏️", retail: 95, diy: 28 },
+  { name: "Dog Harness", emoji: "🦺", retail: 58, diy: 14 },
+  { name: "Dog Bed", emoji: "🛏️", retail: 72, diy: 19 },
   { name: "Pet Sweater", emoji: "🧥", retail: 42, diy: 12 },
   { name: "Leash & Collar", emoji: "🪢", retail: 38, diy: 8 },
-  { name: "Pet Carrier", emoji: "👜", retail: 110, diy: 32 },
+  { name: "Pet Carrier", emoji: "👜", retail: 79, diy: 22 },
   { name: "Bandana Set", emoji: "🎀", retail: 24, diy: 4 },
 ];
 

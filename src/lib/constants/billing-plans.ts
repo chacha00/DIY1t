@@ -9,6 +9,8 @@ export interface PlanDefinition {
   description: string;
   priceLabel: string;
   periodLabel: string;
+  annualPriceLabel: string;
+  annualNote: string;
   mode: "subscription" | "payment";
   /** Env var name holding the Stripe Price ID for this plan. */
   priceEnvVar: string;
@@ -23,6 +25,8 @@ export const PLANS: PlanDefinition[] = [
     description: "Try DIY1T with a few projects.",
     priceLabel: "$0",
     periodLabel: "forever",
+    annualPriceLabel: "",
+    annualNote: "",
     mode: "subscription",
     priceEnvVar: "",
     features: [
@@ -39,6 +43,8 @@ export const PLANS: PlanDefinition[] = [
     description: "Build unlimited pet products and never pay retail again.",
     priceLabel: "$9.99",
     periodLabel: "/ month",
+    annualPriceLabel: "$99",
+    annualNote: "/ year — save $20",
     mode: "subscription",
     priceEnvVar: "STRIPE_PRICE_MONTHLY_UNLIMITED",
     features: [
@@ -56,6 +62,8 @@ export const PLANS: PlanDefinition[] = [
     description: "Turn your DIY skills into a business.",
     priceLabel: "$24.99",
     periodLabel: "/ month",
+    annualPriceLabel: "$249",
+    annualNote: "/ year — save $51",
     mode: "subscription",
     priceEnvVar: "STRIPE_PRICE_ANNUAL_UNLIMITED",
     features: [

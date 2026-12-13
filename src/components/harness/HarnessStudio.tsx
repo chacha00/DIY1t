@@ -14,6 +14,14 @@ import {
 type Stage = "idle" | "uploading" | "analyzing" | "generating" | "done" | "error";
 type Tab = "overview" | "materials" | "steps" | "pattern";
 
+interface DogMeasurements {
+  chest_girth: number;
+  neck_girth: number;
+  back_length: number;
+  shoulder_width: number;
+  dog_weight_lbs: number;
+}
+
 interface HarnessResult {
   title: string;
   difficulty: string;
@@ -25,11 +33,16 @@ interface HarnessResult {
   construction_notes: string;
   beginner_tips: string[];
   safety_warnings: string[];
-  materials: { name: string; quantity: string; unit?: string; cost_cents: number; reason?: string }[];
+  // New format from pattern engine
+  materials: { name: string; amount?: string; notes?: string; estimated_cost?: string; quantity?: string; unit?: string; cost_cents?: number; reason?: string }[];
   tools: { name: string; required: boolean }[];
   steps: { order: number; title: string; description: string; pro_tip?: string; time_minutes?: number }[];
   measurements: { label: string; value: string; unit: string; notes?: string }[];
-  pattern_pieces: { name: string; count: number; notes?: string }[];
+  pattern_pieces: { id?: string; name: string; count?: number; quantity?: number; notes?: string; cut_width_inches?: number; cut_height_inches?: number; shape?: string }[];
+  svg_pattern_pages?: { id: string; label: string; svg: string }[];
+  size_label?: string;
+  hardware_width?: number;
+  dog_measurements?: DogMeasurements;
 }
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
@@ -197,17 +210,18 @@ function MaterialsTab({ r }: { r: HarnessResult }) {
           <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-slate-400">
             <Package className="h-3.5 w-3.5" /> Materials List
           </p>
+
         </div>
         <div className="divide-y divide-slate-50">
           {r.materials?.map((m, i) => (
             <div key={i} className="flex items-start justify-between gap-4 px-5 py-3.5">
               <div className="min-w-0">
                 <p className="text-sm font-semibold text-slate-900">{m.name}</p>
-                {m.reason && <p className="mt-0.5 text-xs text-slate-400">{m.reason}</p>}
+                {(m.notes || m.reason) && <p className="mt-0.5 text-xs text-slate-400">{m.notes ?? m.reason}</p>}
               </div>
               <div className="shrink-0 text-right">
-                <p className="text-sm font-bold text-slate-900">{fmt(m.cost_cents)}</p>
-                <p className="text-xs text-slate-400">{m.quantity}{m.unit ? ` ${m.unit}` : ""}</p>
+                <p className="text-sm font-bold text-slate-900">{m.estimated_cost ?? (m.cost_cents ? fmt(m.cost_cents) : "")}</p>
+                <p className="text-xs text-slate-400">{m.amount ?? (m.quantity ? `${m.quantity}${m.unit ? ` ${m.unit}` : ""}` : "")}</p>
               </div>
             </div>
           ))}
@@ -215,9 +229,7 @@ function MaterialsTab({ r }: { r: HarnessResult }) {
         <div className="border-t border-slate-100 bg-slate-50 px-5 py-3.5">
           <div className="flex justify-between">
             <span className="text-sm font-bold text-slate-700">Total Materials</span>
-            <span className="text-sm font-black text-slate-900">
-              {fmt(r.materials?.reduce((s, m) => s + m.cost_cents, 0) ?? r.estimated_cost_cents)}
-            </span>
+            <span className="text-sm font-black text-slate-900">{fmt(r.estimated_cost_cents)}</span>
           </div>
           <p className="mt-1 text-xs text-emerald-600 font-semibold">
             vs. ~{fmt(r.retail_price_cents)} retail — save {fmt(r.money_saved_cents)}
@@ -293,35 +305,85 @@ function StepsTab({ r }: { r: HarnessResult }) {
 }
 
 function PatternTab({ r }: { r: HarnessResult }) {
+  const [activePage, setActivePage] = useState(0);
+  const svgPages = r.svg_pattern_pages ?? [];
+
   return (
     <div className="space-y-5">
-      {r.pattern_pieces?.length > 0 && (
-        <div className="rounded-2xl border border-slate-100 bg-white">
-          <div className="border-b border-slate-100 px-5 py-4">
-            <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-slate-400">
-              <Scissors className="h-3.5 w-3.5" /> Pattern Pieces
-            </p>
-          </div>
-          <div className="divide-y divide-slate-50">
-            {r.pattern_pieces.map((p, i) => (
-              <div key={i} className="flex items-start justify-between gap-4 px-5 py-3.5">
-                <div>
-                  <p className="text-sm font-semibold text-slate-900">{p.name}</p>
-                  {p.notes && <p className="mt-0.5 text-xs text-slate-400">{p.notes}</p>}
-                </div>
-                <span className="shrink-0 rounded-full border border-brand-blue-200 bg-brand-blue-50 px-2.5 py-0.5 text-xs font-bold text-brand-blue-700">
-                  ×{p.count}
-                </span>
-              </div>
-            ))}
+      {/* Print instructions */}
+      <div className="rounded-2xl border border-amber-100 bg-amber-50 px-4 py-3">
+        <p className="text-xs font-bold text-amber-700 uppercase tracking-wide">Print Instructions</p>
+        <p className="mt-1 text-xs text-amber-800">
+          Print at <strong>100% scale — do not "fit to page"</strong>. Verify the 1" calibration square measures exactly 1" before cutting fabric.
+        </p>
+      </div>
+
+      {/* SVG Pattern Pages */}
+      {svgPages.length > 0 ? (
+        <div className="rounded-2xl border border-slate-100 bg-white overflow-hidden">
+          {/* Page selector tabs */}
+          {svgPages.length > 1 && (
+            <div className="flex overflow-x-auto border-b border-slate-100 bg-slate-50 px-2 py-2 gap-1">
+              {svgPages.map((page, i) => (
+                <button
+                  key={page.id}
+                  onClick={() => setActivePage(i)}
+                  className={`shrink-0 rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors ${
+                    activePage === i
+                      ? "bg-brand-blue-600 text-white"
+                      : "text-slate-500 hover:bg-slate-200"
+                  }`}
+                >
+                  {page.label}
+                </button>
+              ))}
+            </div>
+          )}
+          {/* SVG display */}
+          <div className="overflow-auto p-4">
+            <div
+              className="mx-auto border border-slate-200 shadow-sm"
+              style={{ maxWidth: "100%" }}
+              dangerouslySetInnerHTML={{ __html: svgPages[activePage]?.svg ?? "" }}
+            />
           </div>
         </div>
+      ) : (
+        /* Fallback: pattern piece list */
+        r.pattern_pieces?.length > 0 && (
+          <div className="rounded-2xl border border-slate-100 bg-white">
+            <div className="border-b border-slate-100 px-5 py-4">
+              <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-slate-400">
+                <Scissors className="h-3.5 w-3.5" /> Pattern Pieces
+              </p>
+            </div>
+            <div className="divide-y divide-slate-50">
+              {r.pattern_pieces.map((p, i) => (
+                <div key={i} className="flex items-start justify-between gap-4 px-5 py-3.5">
+                  <div>
+                    <p className="text-sm font-semibold text-slate-900">{p.name}</p>
+                    {p.cut_width_inches && (
+                      <p className="mt-0.5 text-xs text-slate-400">
+                        Cut: {p.cut_width_inches.toFixed(2)}" × {p.cut_height_inches?.toFixed(2)}"
+                      </p>
+                    )}
+                    {p.notes && <p className="mt-0.5 text-xs text-slate-400">{p.notes}</p>}
+                  </div>
+                  <span className="shrink-0 rounded-full border border-brand-blue-200 bg-brand-blue-50 px-2.5 py-0.5 text-xs font-bold text-brand-blue-700">
+                    ×{p.quantity ?? p.count}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        )
       )}
+
       <div className="rounded-2xl border border-brand-blue-100 bg-brand-blue-50 px-5 py-5 text-center">
         <Ruler className="mx-auto mb-2 h-6 w-6 text-brand-blue-500" />
-        <p className="font-semibold text-brand-blue-900">Scaled to your dog's measurements</p>
+        <p className="font-semibold text-brand-blue-900">True 1:1 Scale — 96px = 1 inch</p>
         <p className="mt-1 text-sm text-brand-blue-600">
-          Download the PDF for print-at-home pattern sheets with seam allowances included.
+          Pattern pieces include 5/8" seam allowance, grain lines, and notches. Download the PDF for all pages.
         </p>
       </div>
     </div>
@@ -338,6 +400,14 @@ export function HarnessStudio() {
   const [error, setError] = useState<string | null>(null);
   const [tab, setTab] = useState<Tab>("overview");
   const [dragging, setDragging] = useState(false);
+  const [inputMode, setInputMode] = useState<"photo" | "measure">("photo");
+  const [measurements, setMeasurements] = useState({
+    chest_girth: "",
+    neck_girth: "",
+    back_length: "",
+    shoulder_width: "",
+    dog_weight_lbs: "",
+  });
   const fileRef = useRef<HTMLInputElement>(null);
   const intervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
@@ -354,6 +424,54 @@ export function HarnessStudio() {
   const stopScanAnimation = useCallback(() => {
     if (intervalRef.current) clearInterval(intervalRef.current);
   }, []);
+
+  const handleMeasurements = useCallback(async () => {
+    const m = measurements;
+    if (!m.chest_girth || !m.neck_girth || !m.back_length || !m.shoulder_width || !m.dog_weight_lbs) {
+      setError("Please fill in all measurements.");
+      return;
+    }
+    setError(null);
+    setResult(null);
+    setTab("overview");
+    setStage("generating");
+    startScanAnimation();
+
+    try {
+      const dogMeasurements = {
+        chest_girth: parseFloat(m.chest_girth),
+        neck_girth: parseFloat(m.neck_girth),
+        back_length: parseFloat(m.back_length),
+        shoulder_width: parseFloat(m.shoulder_width),
+        dog_weight_lbs: parseFloat(m.dog_weight_lbs),
+      };
+      const scan = {
+        size_class: dogMeasurements.dog_weight_lbs < 10 ? "XS" : dogMeasurements.dog_weight_lbs < 25 ? "S" : dogMeasurements.dog_weight_lbs < 50 ? "M" : dogMeasurements.dog_weight_lbs < 80 ? "L" : "XL",
+        harness_style: "step-in vest",
+        difficulty: "beginner",
+        diy_cost_cents: 2800,
+        retail_price_cents: 5500,
+        build_time_minutes: 180,
+      };
+
+      const genRes = await fetch("/api/harness/generate", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ scan, measurements: dogMeasurements }),
+      });
+
+      if (!genRes.ok) throw new Error("Pattern generation failed");
+      const data: HarnessResult = await genRes.json();
+      stopScanAnimation();
+      setScanStep(SCAN_STEPS.length);
+      setResult(data);
+      setStage("done");
+    } catch (e) {
+      stopScanAnimation();
+      setError(e instanceof Error ? e.message : "Something went wrong.");
+      setStage("error");
+    }
+  }, [measurements, startScanAnimation, stopScanAnimation]);
 
   const handleFile = useCallback(async (file: File) => {
     if (!file.type.startsWith("image/")) {
@@ -485,40 +603,103 @@ export function HarnessStudio() {
         {/* ── IDLE — upload dropzone ─────────────────────────────── */}
         {stage === "idle" && (
           <div className="space-y-10">
-            {/* Dropzone */}
-            <div
-              className={`group relative cursor-pointer rounded-3xl border-2 border-dashed p-10 text-center transition-all duration-200 ${
-                dragging
-                  ? "border-brand-blue-500 bg-brand-blue-50"
-                  : "border-slate-200 bg-white hover:border-brand-blue-400 hover:bg-brand-blue-50/40"
-              }`}
-              onClick={() => fileRef.current?.click()}
-              onDragOver={e => { e.preventDefault(); setDragging(true); }}
-              onDragLeave={() => setDragging(false)}
-              onDrop={onDrop}
-            >
-              <input
-                ref={fileRef}
-                type="file"
-                accept="image/*"
-                className="hidden"
-                onChange={onInputChange}
-              />
-              <div className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-3xl bg-brand-blue-100">
-                <Upload className="h-9 w-9 text-brand-blue-600" />
-              </div>
-              <p className="text-xl font-bold text-slate-900">Drop your photo here</p>
-              <p className="mt-2 text-slate-500">or click to browse</p>
-              <p className="mt-4 text-sm text-slate-400">
-                Works best with: a photo of your dog, an existing harness, or a harness you found online
-              </p>
-              <div className="mt-6 inline-flex items-center gap-2 rounded-full bg-brand-blue-600 px-6 py-2.5 text-sm font-bold text-white shadow-sm">
-                <Upload className="h-4 w-4" /> Choose Photo
+            {/* Input mode toggle */}
+            <div className="flex justify-center">
+              <div className="inline-flex rounded-2xl border border-slate-200 bg-white p-1">
+                <button
+                  onClick={() => setInputMode("photo")}
+                  className={`rounded-xl px-5 py-2 text-sm font-semibold transition-colors ${inputMode === "photo" ? "bg-brand-blue-600 text-white shadow-sm" : "text-slate-500 hover:text-slate-900"}`}
+                >
+                  📸 Upload Photo
+                </button>
+                <button
+                  onClick={() => setInputMode("measure")}
+                  className={`rounded-xl px-5 py-2 text-sm font-semibold transition-colors ${inputMode === "measure" ? "bg-brand-blue-600 text-white shadow-sm" : "text-slate-500 hover:text-slate-900"}`}
+                >
+                  📏 Enter Measurements
+                </button>
               </div>
             </div>
 
-            {/* What you can upload */}
-            <div className="grid gap-4 sm:grid-cols-3">
+            {inputMode === "measure" ? (
+              /* Measurement form */
+              <div className="rounded-3xl border border-slate-100 bg-white p-8 shadow-sm">
+                <div className="mb-6 text-center">
+                  <div className="mx-auto mb-3 flex h-16 w-16 items-center justify-center rounded-2xl bg-brand-blue-100">
+                    <Ruler className="h-7 w-7 text-brand-blue-600" />
+                  </div>
+                  <h2 className="text-xl font-bold text-slate-900">Enter Your Dog's Measurements</h2>
+                  <p className="mt-1 text-sm text-slate-500">Use a soft measuring tape for the most accurate pattern</p>
+                </div>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  {[
+                    { key: "chest_girth", label: "Chest Girth", hint: "Widest part of the chest, behind front legs", emoji: "🫁" },
+                    { key: "neck_girth", label: "Neck Girth", hint: "Around the neck at collar position", emoji: "⭕" },
+                    { key: "back_length", label: "Back Length", hint: "Base of neck to base of tail", emoji: "📏" },
+                    { key: "shoulder_width", label: "Shoulder Width", hint: "Across the shoulders/withers", emoji: "↔️" },
+                    { key: "dog_weight_lbs", label: "Dog Weight (lbs)", hint: "Used to size hardware and webbing", emoji: "⚖️" },
+                  ].map(({ key, label, hint, emoji }) => (
+                    <div key={key} className={key === "dog_weight_lbs" ? "sm:col-span-2" : ""}>
+                      <label className="mb-1.5 block text-sm font-semibold text-slate-700">
+                        {emoji} {label} <span className="font-normal text-slate-400">(inches)</span>
+                      </label>
+                      <input
+                        type="number"
+                        step="0.25"
+                        min="0"
+                        placeholder={key === "dog_weight_lbs" ? "e.g. 25" : "e.g. 14.5"}
+                        value={measurements[key as keyof typeof measurements]}
+                        onChange={e => setMeasurements(prev => ({ ...prev, [key]: e.target.value }))}
+                        className="w-full rounded-xl border border-slate-200 px-4 py-3 text-sm focus:border-brand-blue-400 focus:outline-none focus:ring-2 focus:ring-brand-blue-100"
+                      />
+                      <p className="mt-1 text-xs text-slate-400">{hint}</p>
+                    </div>
+                  ))}
+                </div>
+                {error && <p className="mt-3 text-sm text-red-500">{error}</p>}
+                <button
+                  onClick={handleMeasurements}
+                  className="mt-6 w-full rounded-2xl bg-brand-blue-600 py-3.5 text-sm font-bold text-white shadow-sm hover:bg-brand-blue-700 transition-colors"
+                >
+                  Generate Pattern →
+                </button>
+              </div>
+            ) : (
+              /* Dropzone */
+              <div
+                className={`group relative cursor-pointer rounded-3xl border-2 border-dashed p-10 text-center transition-all duration-200 ${
+                  dragging
+                    ? "border-brand-blue-500 bg-brand-blue-50"
+                    : "border-slate-200 bg-white hover:border-brand-blue-400 hover:bg-brand-blue-50/40"
+                }`}
+                onClick={() => fileRef.current?.click()}
+                onDragOver={e => { e.preventDefault(); setDragging(true); }}
+                onDragLeave={() => setDragging(false)}
+                onDrop={onDrop}
+              >
+                <input
+                  ref={fileRef}
+                  type="file"
+                  accept="image/*"
+                  className="hidden"
+                  onChange={onInputChange}
+                />
+                <div className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-3xl bg-brand-blue-100">
+                  <Upload className="h-9 w-9 text-brand-blue-600" />
+                </div>
+                <p className="text-xl font-bold text-slate-900">Drop your photo here</p>
+                <p className="mt-2 text-slate-500">or click to browse</p>
+                <p className="mt-4 text-sm text-slate-400">
+                  Works best with: a photo of your dog, an existing harness, or a harness you found online
+                </p>
+                <div className="mt-6 inline-flex items-center gap-2 rounded-full bg-brand-blue-600 px-6 py-2.5 text-sm font-bold text-white shadow-sm">
+                  <Upload className="h-4 w-4" /> Choose Photo
+                </div>
+              </div>
+            )}
+
+            {/* What you can upload — photo mode only */}
+            {inputMode === "photo" && <div className="grid gap-4 sm:grid-cols-3">
               {[
                 { icon: "🐕", title: "Photo of your dog", desc: "AI measures proportions to size the pattern perfectly" },
                 { icon: "🎽", title: "A harness you love", desc: "Lay it flat and photograph it — we'll reverse-engineer the pattern" },
@@ -534,7 +715,7 @@ export function HarnessStudio() {
                   <p className="mt-1 text-sm text-slate-500">{c.desc}</p>
                 </div>
               ))}
-            </div>
+            </div>}
 
             {/* How it works */}
             <div className="rounded-3xl border border-slate-100 bg-white p-8">
@@ -561,8 +742,18 @@ export function HarnessStudio() {
         )}
 
         {/* ── SCANNING / GENERATING ─────────────────────────────── */}
-        {(stage === "analyzing" || stage === "generating" || stage === "uploading") && preview && (
-          <ScanScreen preview={preview} step={scanStep} />
+        {(stage === "analyzing" || stage === "generating" || stage === "uploading") && (
+          preview
+            ? <ScanScreen preview={preview} step={scanStep} />
+            : (
+              <div className="flex flex-col items-center justify-center gap-6 rounded-3xl border border-slate-100 bg-white p-16 text-center">
+                <Loader2 className="h-12 w-12 animate-spin text-brand-blue-500" />
+                <div>
+                  <p className="text-xl font-bold text-slate-900">Calculating your pattern…</p>
+                  <p className="mt-2 text-slate-500">{SCAN_STEPS[scanStep]?.text ?? "Generating sewing instructions…"}</p>
+                </div>
+              </div>
+            )
         )}
 
         {/* ── ERROR ─────────────────────────────────────────────── */}

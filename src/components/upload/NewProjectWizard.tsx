@@ -108,7 +108,7 @@ export function NewProjectWizard({
           />
           <div>
             <p className="text-sm font-semibold text-brand-blue-800">
-              {stage === "uploading" ? "Uploading your photo…" : "AI is analyzing your photo…"}
+              {stage === "uploading" ? "Uploading your photo…" : "DIY Vision™ is analyzing your photo…"}
             </p>
             <p className="mt-0.5 text-xs text-brand-blue-500">
               {stage === "generating" ? "This takes 20–40 seconds. Hang tight!" : "Almost there…"}

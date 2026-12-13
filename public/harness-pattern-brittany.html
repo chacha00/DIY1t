@@ -3,756 +3,682 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Dog Vest Harness Sewing Pattern — Brittany Spaniel (45 lb) | DIY1T</title>
+<title>Dog Harness Pattern — Brittany Spaniel (45 lb)</title>
 <style>
-  :root {
-    --tan: #f5efe6;
-    --brown: #8b5e3c;
-    --dark: #2c1a0e;
-    --accent: #c8762a;
-    --green: #3a7d44;
-    --red: #c0392b;
-    --blue: #2563eb;
-    --bg: #fff;
-    --border: #e0d5c8;
-    --shadow: 0 2px 8px rgba(44,26,14,.10);
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Georgia', serif; font-size: 11pt; color: #1a1a1a; background: #f5f0e8; }
+
+  @page { size: letter portrait; margin: 0.25in; }
+
+  .page {
+    width: 8.5in; min-height: 11in; background: white;
+    margin: 0 auto 0.5in auto; padding: 0.25in;
+    page-break-after: always; position: relative; overflow: hidden;
   }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: 'Georgia', serif; background: var(--tan); color: var(--dark); font-size: 14px; line-height: 1.6; }
-  .page { width: 210mm; min-height: 297mm; background: var(--bg); margin: 0 auto 24px; padding: 18mm 20mm 16mm; box-shadow: var(--shadow); position: relative; }
-  @media print { .page { margin: 0; box-shadow: none; page-break-after: always; } body { background: white; } }
 
-  /* ── Typography ── */
-  h1 { font-size: 26px; color: var(--brown); letter-spacing: .5px; }
-  h2 { font-size: 17px; color: var(--brown); border-bottom: 2px solid var(--accent); padding-bottom: 4px; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px; }
-  h3 { font-size: 13px; color: var(--dark); font-weight: bold; margin-bottom: 4px; }
-  p { margin-bottom: 8px; }
+  @media print { body { background: white; } .page { margin: 0; box-shadow: none; } }
 
-  /* ── Cover page ── */
-  .cover-header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 3px solid var(--brown); padding-bottom: 10px; margin-bottom: 14px; }
-  .brand { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--brown); }
-  .cover-title { font-size: 30px; font-weight: bold; color: var(--brown); line-height: 1.2; margin-bottom: 4px; }
-  .cover-sub { font-size: 16px; color: var(--accent); margin-bottom: 14px; }
-  .stats-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0; }
-  .stat-chip { background: var(--tan); border: 1px solid var(--border); border-radius: 6px; padding: 7px 14px; text-align: center; flex: 1; min-width: 90px; }
-  .stat-chip .val { font-size: 18px; font-weight: bold; color: var(--brown); display: block; }
-  .stat-chip .lbl { font-size: 10px; text-transform: uppercase; letter-spacing: .8px; color: #888; }
-  .seam-box { background: #fff8e7; border-left: 4px solid var(--accent); padding: 8px 12px; border-radius: 0 6px 6px 0; margin: 10px 0; font-size: 12px; }
-  .seam-box strong { color: var(--accent); }
-  .skill-badge { display: inline-block; background: var(--green); color: white; padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: bold; letter-spacing: .5px; }
+  .cover {
+    display: flex; flex-direction: column; align-items: center;
+    justify-content: center; min-height: 10.5in; text-align: center;
+    border: 3px solid #5c3d1e; padding: 0.5in;
+  }
+  .cover-brand { font-size: 11pt; letter-spacing: 0.3em; text-transform: uppercase; color: #8b6914; margin-bottom: 0.4in; }
+  .cover-title { font-size: 32pt; font-weight: bold; color: #2c1810; line-height: 1.2; margin-bottom: 0.15in; }
+  .cover-subtitle { font-size: 15pt; color: #5c3d1e; margin-bottom: 0.4in; }
+  .cover-divider { width: 3in; height: 2px; background: linear-gradient(to right, transparent, #8b6914, transparent); margin: 0.3in auto; }
+  .cover-specs { background: #fdf8f0; border: 1px solid #c8a96e; border-radius: 6px; padding: 0.2in 0.4in; margin: 0.2in 0; text-align: left; width: 4in; }
+  .cover-specs h3 { font-size: 10pt; text-transform: uppercase; letter-spacing: 0.15em; color: #8b6914; margin-bottom: 0.1in; text-align: center; }
+  .cover-specs table { width: 100%; border-collapse: collapse; font-size: 10pt; }
+  .cover-specs td { padding: 3px 6px; border-bottom: 1px solid #e8dfc8; color: #3a2410; }
+  .cover-specs td:first-child { font-weight: bold; color: #5c3d1e; width: 55%; }
+  .cover-warning { font-size: 9pt; color: #cc3300; margin-top: 0.3in; max-width: 5in; line-height: 1.5; border: 1px solid #cc3300; padding: 8px 12px; border-radius: 4px; }
+  .cover-footer { position: absolute; bottom: 0.3in; left: 0; right: 0; text-align: center; font-size: 8pt; color: #8b6914; letter-spacing: 0.1em; }
 
-  /* ── Covers illustration area ── */
-  .harness-illo { width: 100%; height: 160px; background: linear-gradient(135deg, var(--tan) 0%, #ede0d0 100%); border-radius: 10px; display: flex; align-items: center; justify-content: center; margin: 10px 0; overflow: hidden; }
-  .harness-illo svg { width: 80%; height: 100%; }
+  .page-header { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid #5c3d1e; padding-bottom: 6px; margin-bottom: 0.15in; }
+  .page-header h2 { font-size: 14pt; color: #2c1810; }
+  .page-header .pg { font-size: 9pt; color: #8b6914; letter-spacing: 0.1em; }
 
-  /* ── Size chart ── */
-  table { width: 100%; border-collapse: collapse; font-size: 12px; margin-bottom: 12px; }
-  th { background: var(--brown); color: white; padding: 6px 8px; text-align: left; }
-  td { padding: 5px 8px; border-bottom: 1px solid var(--border); }
-  tr:nth-child(even) td { background: #f9f4ef; }
-  tr.highlight td { background: #fff3cd; font-weight: bold; }
-  tr.highlight td:first-child::after { content: " ★"; color: var(--accent); }
+  h3 { font-size: 11pt; color: #5c3d1e; text-transform: uppercase; letter-spacing: 0.1em; margin: 0.15in 0 0.08in 0; padding-bottom: 3px; border-bottom: 1px solid #e8dfc8; }
+  h4 { font-size: 10pt; color: #2c1810; margin: 0.1in 0 0.05in 0; }
+  p { font-size: 10pt; line-height: 1.6; margin-bottom: 0.08in; color: #2c1810; }
 
-  /* ── Material grid ── */
-  .mat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
-  .mat-card { border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; }
-  .mat-card h3 { color: var(--accent); font-size: 12px; text-transform: uppercase; letter-spacing: .8px; border-bottom: 1px solid var(--border); padding-bottom: 4px; margin-bottom: 8px; }
-  .mat-card ul { list-style: none; }
-  .mat-card ul li { padding: 2px 0; font-size: 12px; }
-  .mat-card ul li::before { content: "✦ "; color: var(--accent); font-size: 9px; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 0.2in; }
 
-  /* ── Cut list ── */
-  .cut-list-note { background: #e8f4fd; border-left: 4px solid var(--blue); padding: 7px 12px; border-radius: 0 6px 6px 0; font-size: 11px; margin-bottom: 10px; }
+  table.mat { width: 100%; border-collapse: collapse; font-size: 9.5pt; margin-bottom: 0.1in; }
+  table.mat th { background: #5c3d1e; color: white; padding: 5px 8px; text-align: left; font-size: 9pt; text-transform: uppercase; letter-spacing: 0.08em; }
+  table.mat td { padding: 4px 8px; border-bottom: 1px solid #e8dfc8; vertical-align: top; }
+  table.mat tr:nth-child(even) td { background: #fdf8f0; }
 
-  /* ── Steps ── */
-  .step { display: flex; gap: 12px; margin-bottom: 14px; }
-  .step-num { flex-shrink: 0; width: 30px; height: 30px; background: var(--brown); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 14px; }
+  .meas-box { border: 1.5px solid #8b6914; border-radius: 6px; padding: 0.12in 0.15in; background: #fdf8f0; }
+  .meas-row { display: flex; justify-content: space-between; align-items: center; padding: 3px 0; border-bottom: 1px dotted #c8a96e; font-size: 9.5pt; }
+  .meas-row:last-child { border-bottom: none; }
+  .meas-label { color: #5c3d1e; font-weight: bold; }
+  .meas-val { color: #2c1810; font-family: monospace; font-size: 10pt; }
+
+  .step { display: flex; gap: 0.1in; margin-bottom: 0.12in; page-break-inside: avoid; }
+  .step-num { min-width: 24px; height: 24px; background: #5c3d1e; color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 10pt; font-weight: bold; flex-shrink: 0; margin-top: 2px; }
   .step-body { flex: 1; }
-  .step-body h3 { color: var(--brown); font-size: 13px; }
-  .stitch-tip { background: #f0faf2; border: 1px solid #a8d5b0; border-radius: 6px; padding: 5px 10px; font-size: 11px; color: var(--green); margin-top: 5px; }
-  .stitch-tip strong { color: var(--green); }
+  .step-body p { margin-bottom: 0.04in; font-size: 10pt; }
+  .step-body .tip { font-size: 9pt; color: #8b6914; font-style: italic; padding-left: 0.1in; border-left: 2px solid #c8a96e; margin-top: 4px; }
 
-  /* ── Pattern diagrams ── */
-  .pattern-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
-  .pattern-card { border: 1px solid var(--border); border-radius: 8px; padding: 10px; text-align: center; }
-  .pattern-card svg { width: 100%; }
-  .pattern-card .piece-label { font-size: 11px; font-weight: bold; color: var(--brown); margin-top: 6px; }
-  .pattern-card .piece-dim { font-size: 10px; color: #888; }
-  .grain-line { stroke: var(--dark); stroke-width: 1; marker-end: url(#arrow); marker-start: url(#arrow); stroke-dasharray: 4 2; }
-  .notch { fill: var(--dark); }
+  .pattern-page { padding: 0.1in; }
+  .pattern-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.08in; }
+  .piece-label { font-size: 11pt; font-weight: bold; color: #2c1810; }
+  .piece-info { font-size: 9pt; color: #5c3d1e; text-align: right; line-height: 1.6; }
+  .pattern-frame { border: 1px solid #c8a96e; background: #fffef9; display: flex; align-items: center; justify-content: center; padding: 0.08in; margin: 0.05in 0; }
+  .pattern-frame svg { display: block; max-width: 100%; }
 
-  /* ── Safety / tips ── */
-  .checklist { list-style: none; }
-  .checklist li { padding: 4px 0; font-size: 12px; }
-  .checklist li::before { content: "☐ "; font-size: 14px; color: var(--brown); }
-  .info-box { background: #fff8e7; border: 1px solid #f0d080; border-radius: 8px; padding: 10px 14px; font-size: 12px; margin-bottom: 10px; }
-  .info-box h3 { color: var(--accent); margin-bottom: 6px; }
-  .danger-box { background: #fff0f0; border: 1px solid #f0a0a0; border-radius: 8px; padding: 10px 14px; font-size: 12px; margin-bottom: 10px; }
-  .danger-box h3 { color: var(--red); margin-bottom: 6px; }
+  .legend { display: flex; gap: 0.15in; flex-wrap: wrap; font-size: 8.5pt; color: #3a2410; margin-top: 0.07in; padding: 6px 10px; background: #fdf8f0; border: 1px solid #e8dfc8; border-radius: 4px; }
+  .legend-item { display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+  .legend-line-cut { width: 20px; height: 2px; background: #000; }
+  .legend-line-sa { width: 20px; height: 2px; background: repeating-linear-gradient(90deg, #666 0 4px, transparent 4px 7px); }
+  .calib-note { font-size: 8pt; color: #cc3300; text-align: center; margin-top: 4px; font-style: italic; }
 
-  /* ── Footer ── */
-  .page-footer { position: absolute; bottom: 10mm; left: 20mm; right: 20mm; display: flex; justify-content: space-between; font-size: 10px; color: #bbb; border-top: 1px solid var(--border); padding-top: 5px; }
+  table.cut { width: 100%; border-collapse: collapse; font-size: 9.5pt; margin-bottom: 0.08in; }
+  table.cut th { background: #2c1810; color: white; padding: 5px 8px; text-align: left; font-size: 9pt; text-transform: uppercase; letter-spacing: 0.06em; }
+  table.cut td { padding: 5px 8px; border-bottom: 1px solid #ddd; vertical-align: middle; }
+  table.cut tr:nth-child(even) td { background: #f8f4ee; }
+  table.cut .piece-id { font-weight: bold; color: #5c3d1e; font-family: monospace; font-size: 10pt; }
 
-  /* ── Troubleshoot table ── */
-  .trouble td:first-child { font-weight: bold; color: var(--red); width: 35%; }
-  .trouble td:nth-child(2) { color: var(--dark); }
-
-  /* ── Utilities ── */
-  .col2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-  .small { font-size: 11px; color: #666; }
-  .mt8 { margin-top: 8px; }
-  .mb8 { margin-bottom: 8px; }
+  .info-box { background: #fff8e8; border: 1px solid #c8a96e; border-left: 4px solid #8b6914; padding: 0.08in 0.12in; margin: 0.08in 0; font-size: 9.5pt; }
+  .warn-box { background: #fff3f0; border: 1px solid #cc3300; border-left: 4px solid #cc3300; padding: 0.08in 0.12in; margin: 0.08in 0; font-size: 9.5pt; color: #8b1a00; }
 </style>
 </head>
 <body>
 
-<!-- ══════════════════════════════════════════════
-     PAGE 1 — COVER
-     ══════════════════════════════════════════════ -->
+<!-- PAGE 1: COVER -->
 <div class="page">
-  <div class="cover-header">
-    <div>
-      <div class="brand">DIY1T · Sewing Patterns</div>
-      <div style="font-size:11px;color:#aaa;margin-top:2px;">Digital PDF · Personal Use Only</div>
+  <div class="cover">
+    <div class="cover-brand">DIY1T · Sewing Pattern Collection</div>
+    <div class="cover-title">Step-In Vest Harness</div>
+    <div class="cover-subtitle">Brittany Spaniel · 40–50 lb</div>
+    <div class="cover-divider"></div>
+    <div class="cover-specs">
+      <h3>Pattern at a Glance</h3>
+      <table>
+        <tr><td>Skill level</td><td>Intermediate</td></tr>
+        <tr><td>Finished chest girth</td><td>22″–26″ adjustable</td></tr>
+        <tr><td>Style</td><td>Step-in vest, D-ring on back</td></tr>
+        <tr><td>Seam allowance included</td><td>⅝″ on all shaped pieces</td></tr>
+        <tr><td>Number of pattern pieces</td><td>2 (A: Back Saddle, B: Chest Plate)</td></tr>
+        <tr><td>Strap pieces</td><td>5 cut-to-size rectangles (see p. 5)</td></tr>
+        <tr><td>Hardware</td><td>2× 1.5″ side-release buckles, 1× 1.5″ D-ring</td></tr>
+        <tr><td>Suggested outer fabric</td><td>1000D Cordura or upholstery canvas</td></tr>
+        <tr><td>Print scale</td><td>100% — do NOT scale to fit page</td></tr>
+      </table>
     </div>
-    <div style="text-align:right;">
-      <span class="skill-badge">Level 3 — Confident Beginner</span>
-      <div style="font-size:10px;color:#aaa;margin-top:4px;">Difficulty: ●●●○○</div>
+    <div class="cover-divider"></div>
+    <div class="cover-warning">
+      ⚠ BEFORE PRINTING: Set your printer to 100% scale (actual size / no scaling).
+      Verify the 1″ calibration square on each pattern page measures exactly 1 inch
+      with a ruler before cutting any fabric. Incorrect scale = unusable pattern.
     </div>
-  </div>
-
-  <div class="cover-title">Dog Vest Harness<br>Sewing Pattern</div>
-  <div class="cover-sub">Vest-Style · Step-In · Full-Body Support</div>
-
-  <!-- Harness illustration (SVG) -->
-  <div class="harness-illo">
-    <svg viewBox="0 0 400 150" xmlns="http://www.w3.org/2000/svg">
-      <!-- Dog silhouette (Brittany Spaniel profile) -->
-      <ellipse cx="200" cy="95" rx="130" ry="45" fill="#e8d5b8" stroke="#c8a070" stroke-width="1.5"/>
-      <!-- Head -->
-      <circle cx="310" cy="78" r="28" fill="#e8d5b8" stroke="#c8a070" stroke-width="1.5"/>
-      <!-- Ear -->
-      <ellipse cx="295" cy="92" rx="10" ry="20" fill="#d4b896" stroke="#c8a070" stroke-width="1"/>
-      <!-- Legs -->
-      <rect x="110" y="130" width="14" height="30" rx="4" fill="#d4b896" stroke="#c8a070" stroke-width="1"/>
-      <rect x="140" y="130" width="14" height="30" rx="4" fill="#d4b896" stroke="#c8a070" stroke-width="1"/>
-      <rect x="230" y="130" width="14" height="30" rx="4" fill="#d4b896" stroke="#c8a070" stroke-width="1"/>
-      <rect x="260" y="130" width="14" height="30" rx="4" fill="#d4b896" stroke="#c8a070" stroke-width="1"/>
-      <!-- Harness overlay -->
-      <!-- Neck strap -->
-      <ellipse cx="295" cy="102" rx="18" ry="8" fill="none" stroke="#8b5e3c" stroke-width="3.5" stroke-dasharray="none" opacity=".9"/>
-      <!-- Chest panel -->
-      <ellipse cx="210" cy="95" rx="45" ry="30" fill="#8b5e3c" opacity=".25" stroke="#8b5e3c" stroke-width="2"/>
-      <!-- Belly strap -->
-      <line x1="175" y1="115" x2="250" y2="118" stroke="#8b5e3c" stroke-width="3.5" stroke-linecap="round"/>
-      <!-- Back strap -->
-      <line x1="175" y1="78" x2="250" y2="76" stroke="#8b5e3c" stroke-width="3.5" stroke-linecap="round"/>
-      <!-- D-ring -->
-      <circle cx="212" cy="68" r="5" fill="none" stroke="#888" stroke-width="2.5"/>
-      <!-- Labels -->
-      <text x="90" y="62" font-size="10" fill="#8b5e3c" font-family="Georgia">Neck</text>
-      <text x="90" y="74" font-size="10" fill="#8b5e3c" font-family="Georgia">Strap</text>
-      <text x="195" y="30" font-size="10" fill="#8b5e3c" font-family="Georgia">D-ring</text>
-      <line x1="212" y1="33" x2="212" y2="62" stroke="#8b5e3c" stroke-width=".8" stroke-dasharray="3 2"/>
-      <text x="155" y="145" font-size="10" fill="#8b5e3c" font-family="Georgia">Belly Strap</text>
-      <text x="155" y="58" font-size="10" fill="#8b5e3c" font-family="Georgia">Back Panel</text>
-    </svg>
-  </div>
-
-  <div class="seam-box">
-    <strong>⚠ SEAM ALLOWANCE INCLUDED:</strong> All pattern pieces include ½" (1.3 cm) seam allowance unless noted. Do <em>not</em> add extra seam allowance.
-  </div>
-
-  <div class="stats-row">
-    <div class="stat-chip"><span class="val">45 lb</span><span class="lbl">Dog Weight</span></div>
-    <div class="stat-chip"><span class="val">M / L</span><span class="lbl">Size Range</span></div>
-    <div class="stat-chip"><span class="val">1.5–2 h</span><span class="lbl">Sew Time</span></div>
-    <div class="stat-chip"><span class="val">9</span><span class="lbl">Pattern Pieces</span></div>
-    <div class="stat-chip"><span class="val">PDF</span><span class="lbl">A4 / Letter</span></div>
-  </div>
-
-  <div style="margin-top:12px;">
-    <p style="font-size:12px;color:#666;">This pattern is drafted for a <strong>Brittany Spaniel-type dog weighing approx. 40–50 lb</strong> (chest girth 22–26", neck 15–18"). A full size chart is included on Page 2. Personal use only — not for resale.</p>
-    <p style="font-size:11px;color:#aaa;margin-top:6px;">© 2024 DIY1T · Pattern generated by AI · Please verify all measurements against your dog before cutting.</p>
-  </div>
-
-  <div class="page-footer">
-    <span>DIY1T · Dog Vest Harness Pattern</span>
-    <span>Brittany Spaniel (45 lb) · Page 1 of 7</span>
+    <div class="cover-footer">DIY1T · Pattern #HRN-BRS-45 · Page 1 of 8</div>
   </div>
 </div>
 
-<!-- ══════════════════════════════════════════════
-     PAGE 2 — SIZING & MEASUREMENTS
-     ══════════════════════════════════════════════ -->
+<!-- PAGE 2: MATERIALS & MEASUREMENTS -->
 <div class="page">
-  <h2>Sizing &amp; Measurements</h2>
+  <div class="page-header">
+    <h2>Materials &amp; Measurements</h2>
+    <span class="pg">Page 2 of 8</span>
+  </div>
+  <div class="two-col">
+    <div>
+      <h3>Materials List</h3>
+      <table class="mat">
+        <tr><th>Item</th><th>Amount</th></tr>
+        <tr><td>Outer fabric (Cordura, canvas, or ripstop nylon, 1000D/12 oz min)</td><td>½ yd</td></tr>
+        <tr><td>Lining fabric (quilting cotton or nylon)</td><td>½ yd</td></tr>
+        <tr><td>ByAnnie Soft and Stable or Pellon 71F foam stabilizer</td><td>¼ yd</td></tr>
+        <tr><td>Heavy-duty webbing, 1.5″ wide (nylon or polypropylene)</td><td>3 yd</td></tr>
+        <tr><td>Plastic side-release buckle, 1.5″ (qty 2)</td><td>2</td></tr>
+        <tr><td>D-ring, 1.5″ welded steel or solid brass</td><td>1</td></tr>
+        <tr><td>Tri-glide / ladder lock slide, 1.5″ (qty 2 for adjustment)</td><td>2</td></tr>
+        <tr><td>Heavy thread, nylon or polyester (Gutermann Heavy or similar)</td><td>1 spool</td></tr>
+        <tr><td>Jeans / leather needle, size 90/14 or 100/16</td><td>2 extra</td></tr>
+        <tr><td>Straight pins or basting clips</td><td>—</td></tr>
+        <tr><td>Water-soluble marking pen</td><td>—</td></tr>
+      </table>
+      <h3>Tools Needed</h3>
+      <p>Rotary cutter + mat (preferred) or sharp scissors · Ruler · Seam ripper · Iron + pressing cloth · Bodkin or large safety pin · Pliers for hardware · Lighter (to melt nylon/webbing ends)</p>
+    </div>
+    <div>
+      <h3>Dog Measurements — Take Before Cutting</h3>
+      <div class="info-box">Measure your dog standing naturally. Add two-finger gap to all girth measurements for comfort.</div>
+      <div class="meas-box">
+        <div class="meas-row"><span class="meas-label">A — Chest girth</span><span class="meas-val">______ ″ (avg 24″)</span></div>
+        <div class="meas-row"><span class="meas-label">B — Neck girth</span><span class="meas-val">______ ″ (avg 17″)</span></div>
+        <div class="meas-row"><span class="meas-label">C — Back length (collar to tail)</span><span class="meas-val">______ ″ (avg 18″)</span></div>
+        <div class="meas-row"><span class="meas-label">D — Shoulder width (across back)</span><span class="meas-val">______ ″ (avg 8″)</span></div>
+        <div class="meas-row"><span class="meas-label">E — Saddle depth (along spine)</span><span class="meas-val">______ ″ (avg 7″)</span></div>
+        <div class="meas-row"><span class="meas-label">F — Chest plate width (at sternum)</span><span class="meas-val">______ ″ (avg 6″)</span></div>
+        <div class="meas-row"><span class="meas-label">G — Chest plate depth</span><span class="meas-val">______ ″ (avg 5″)</span></div>
+      </div>
+      <h3>Pattern Sizing Notes</h3>
+      <p>This pattern is sized for a <strong>Brittany Spaniel averaging 40–50 lb</strong> with chest girth 22″–26″ and neck 15″–19″. All adjustments happen at the buckle straps — the shaped pieces are generously sized for this breed range.</p>
+      <p>To <strong>size up</strong>: add ½″ to each strap length per inch of extra girth. The shaped pieces (A, B) rarely need changing.</p>
+      <div class="warn-box">Never leave a dog unsupervised in a harness. Check fit regularly — you should be able to slip two fingers under any strap. Re-measure if your dog gains or loses weight.</div>
+    </div>
+  </div>
+</div>
+
+<!-- PAGE 3: PATTERN PIECE A — BACK SADDLE PANEL -->
+<!-- PRINT AT 100% SCALE — 96px = 1 inch -->
+<div class="page pattern-page">
+  <div class="pattern-header">
+    <div>
+      <div class="piece-label">PIECE A — Back Saddle Panel</div>
+      <div style="font-size:9pt;color:#5c3d1e;margin-top:3px;">Cut 1 outer fabric · Cut 1 lining · Cut 1 foam (trim ⅝″ from all edges — no seam allowance on foam)</div>
+    </div>
+    <div class="piece-info">Finished size: 6¾″ × 5¾″<br>Pattern incl. ⅝″ SA: 8″ × 7″<br>Page 3 of 8</div>
+  </div>
+
+  <div class="pattern-frame">
+    <!-- SVG: 96px = 1 inch. Total canvas 888×782 to allow labels outside the 768×672 piece.
+         Piece A: 8in×7in = 768px×672px, offset 60px from left+top of SVG.
+         Rounded rect: M x,y H ... Q ... corner radius 48px (0.5in).
+         Seam allowance dashed line: 60px (0.625in ~ 5/8in) inset.
+         Grain line: horizontal double arrow at y=396 (vertical center of piece).
+         Strap slot marks: 72px×48px boxes (0.75×0.5in) at four corners.
+         Notches: filled triangles at top/bottom center and left/right center.
+         Calibration square: 96×96px bottom-right, labeled in red. -->
+    <svg viewBox="0 0 920 820" width="7.8in" height="7in"
+         xmlns="http://www.w3.org/2000/svg" style="font-family:Georgia,serif;">
+
+      <defs>
+        <marker id="arr" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L6,3 z" fill="#8b6914"/>
+        </marker>
+        <marker id="arr2" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto-start-reverse">
+          <path d="M0,0 L0,6 L6,3 z" fill="#222"/>
+        </marker>
+      </defs>
+
+      <rect x="0" y="0" width="920" height="820" fill="#fffef9"/>
+
+      <!-- CUTTING LINE: rounded rect 768×672 offset (76,74) -->
+      <!-- corners at radius 48px -->
+      <path d="M 124,74 H 796 Q 844,74 844,122 V 698 Q 844,746 796,746 H 124 Q 76,746 76,698 V 122 Q 76,74 124,74 Z"
+            fill="#faf6ee" stroke="#000000" stroke-width="2.5"/>
+
+      <!-- SEAM ALLOWANCE DASHED LINE: 60px inside cutting line -->
+      <!-- New corners: 124+60=184, 796-60=736, etc. Radius same 48px -->
+      <path d="M 184,134 H 736 Q 784,134 784,182 V 638 Q 784,686 736,686 H 184 Q 136,686 136,638 V 182 Q 136,134 184,134 Z"
+            fill="none" stroke="#555555" stroke-width="1.5" stroke-dasharray="8,5"/>
+
+      <!-- GRAIN LINE: horizontal double-headed arrow at y=410 (vertical center) -->
+      <line x1="136" y1="410" x2="784" y2="410"
+            stroke="#222" stroke-width="1.2" stroke-dasharray="4,4"/>
+      <polygon points="136,410 158,400 158,420" fill="#222"/>
+      <polygon points="784,410 762,400 762,420" fill="#222"/>
+      <text x="460" y="398" text-anchor="middle" font-size="13" fill="#222" font-style="italic">GRAIN LINE — place parallel to selvage</text>
+
+      <!-- STRAP SLOTS: 72px×48px boxes with X crosshair at four corners -->
+      <!-- top-left -->
+      <rect x="82" y="80" width="72" height="48" fill="none" stroke="#000" stroke-width="1.8"/>
+      <line x1="82" y1="80" x2="154" y2="128" stroke="#000" stroke-width="1.2"/>
+      <line x1="154" y1="80" x2="82" y2="128" stroke="#000" stroke-width="1.2"/>
+      <text x="118" y="144" text-anchor="middle" font-size="9" fill="#000">STRAP SLOT</text>
+
+      <!-- top-right -->
+      <rect x="762" y="80" width="72" height="48" fill="none" stroke="#000" stroke-width="1.8"/>
+      <line x1="762" y1="80" x2="834" y2="128" stroke="#000" stroke-width="1.2"/>
+      <line x1="834" y1="80" x2="762" y2="128" stroke="#000" stroke-width="1.2"/>
+      <text x="798" y="144" text-anchor="middle" font-size="9" fill="#000">STRAP SLOT</text>
+
+      <!-- bottom-left -->
+      <rect x="82" y="698" width="72" height="48" fill="none" stroke="#000" stroke-width="1.8"/>
+      <line x1="82" y1="698" x2="154" y2="746" stroke="#000" stroke-width="1.2"/>
+      <line x1="154" y1="698" x2="82" y2="746" stroke="#000" stroke-width="1.2"/>
+      <text x="118" y="762" text-anchor="middle" font-size="9" fill="#000">STRAP SLOT</text>
+
+      <!-- bottom-right -->
+      <rect x="762" y="698" width="72" height="48" fill="none" stroke="#000" stroke-width="1.8"/>
+      <line x1="762" y1="698" x2="834" y2="746" stroke="#000" stroke-width="1.2"/>
+      <line x1="834" y1="698" x2="762" y2="746" stroke="#000" stroke-width="1.2"/>
+      <text x="798" y="762" text-anchor="middle" font-size="9" fill="#000">STRAP SLOT</text>
+
+      <!-- NOTCHES: filled triangles -->
+      <!-- Top center -->
+      <polygon points="460,74 450,96 470,96" fill="#000"/>
+      <!-- Bottom center -->
+      <polygon points="460,746 450,724 470,724" fill="#000"/>
+      <!-- Left center -->
+      <polygon points="76,410 98,400 98,420" fill="#000"/>
+      <!-- Right center -->
+      <polygon points="844,410 822,400 822,420" fill="#000"/>
+
+      <!-- PIECE LABEL -->
+      <text x="460" y="310" text-anchor="middle" font-size="22" font-weight="bold" fill="#2c1810">PIECE A</text>
+      <text x="460" y="340" text-anchor="middle" font-size="15" fill="#5c3d1e">BACK SADDLE PANEL</text>
+      <text x="460" y="368" text-anchor="middle" font-size="11" fill="#5c3d1e">Cut 1 outer · Cut 1 lining · Cut 1 foam*</text>
+      <text x="460" y="455" text-anchor="middle" font-size="10" fill="#8b6914">*Foam only: trim ⅝″ off all edges before cutting (omit seam allowance)</text>
+      <text x="460" y="478" text-anchor="middle" font-size="10" fill="#8b6914">Seam allowance ⅝″ included — dashed line inside is finished edge</text>
+
+      <!-- DIMENSION ANNOTATIONS -->
+      <!-- Width: 768px = 8in, arrow across top -->
+      <line x1="76" y1="54" x2="844" y2="54" stroke="#8b6914" stroke-width="1.2"
+            marker-start="url(#arr)" marker-end="url(#arr)"/>
+      <text x="460" y="46" text-anchor="middle" font-size="12" fill="#8b6914">8 inches (cutting line width)</text>
+      <!-- Height: 672px = 7in, arrow on right side -->
+      <line x1="870" y1="74" x2="870" y2="746" stroke="#8b6914" stroke-width="1.2"
+            marker-start="url(#arr)" marker-end="url(#arr)"/>
+      <text x="882" y="414" text-anchor="middle" font-size="12" fill="#8b6914"
+            transform="rotate(90,882,414)">7 inches</text>
+
+      <!-- CALIBRATION SQUARE: 96×96px = 1in×1in, bottom-right corner (outside piece) -->
+      <rect x="800" y="762" width="96" height="96" fill="none" stroke="#cc3300" stroke-width="2.5"/>
+      <text x="848" y="757" text-anchor="middle" font-size="10" fill="#cc3300">◄── 1 inch ──►</text>
+      <text x="797" y="818" font-size="9" fill="#cc3300" transform="rotate(-90,797,818)">1 inch</text>
+      <text x="848" y="872" text-anchor="middle" font-size="9" fill="#cc3300">CALIBRATION</text>
+      <text x="848" y="885" text-anchor="middle" font-size="9" fill="#cc3300">SQUARE</text>
+    </svg>
+  </div>
+
+  <div class="legend">
+    <div class="legend-item"><div class="legend-line-cut"></div> Cutting line (solid black = cut here)</div>
+    <div class="legend-item"><div class="legend-line-sa"></div> Seam allowance ⅝″ (dashed = finished seam line)</div>
+    <div class="legend-item">▼ Notch — clip a small V at this point, match to opposite piece</div>
+    <div class="legend-item">⊠ Strap slot — sew box-stitch here to attach strap</div>
+  </div>
+  <div class="calib-note">
+    ⚠ VERIFY SCALE: Measure the RED calibration square — it must be exactly 1.000 inch (25.4 mm). If not, reprint at 100% actual size with no page scaling.
+  </div>
+</div>
+
+<!-- PAGE 4: PATTERN PIECE B — CHEST PLATE -->
+<div class="page pattern-page">
+  <div class="pattern-header">
+    <div>
+      <div class="piece-label">PIECE B — Chest Plate</div>
+      <div style="font-size:9pt;color:#5c3d1e;margin-top:3px;">Cut 2 outer fabric · Cut 2 lining · (Flip piece for mirror-image second cut)</div>
+    </div>
+    <div class="piece-info">Finished size: 4¾″ × 3¾″<br>Pattern incl. ⅝″ SA: 6″ × 5″<br>Page 4 of 8</div>
+  </div>
+
+  <div class="pattern-frame">
+    <!-- SVG: 96px = 1 inch.
+         Piece B: 6in×5in = 576px×480px, offset (90,70) in SVG.
+         Shape: trapezoid — wider at top (6in=576px), narrower at bottom (4.5in=432px).
+         Top two corners rounded (radius 48px), bottom two are sharp.
+         Seam allowance: 60px inside all edges.
+         D-ring mark: circle+crosshair at top center.
+         Grain line: vertical double arrow.
+         Notches: top center, bottom center, mid sides. -->
+    <svg viewBox="0 0 820 680" width="7.4in" height="6.1in"
+         xmlns="http://www.w3.org/2000/svg" style="font-family:Georgia,serif;">
+
+      <defs>
+        <marker id="arr3" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L6,3 z" fill="#8b6914"/>
+        </marker>
+        <marker id="grarr" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+          <path d="M0,0 L0,6 L6,3 z" fill="#222"/>
+        </marker>
+      </defs>
+
+      <rect x="0" y="0" width="820" height="680" fill="#fffef9"/>
+
+      <!-- CUTTING LINE: Trapezoid with rounded top corners
+           Top: 576px wide at y=70, centered on x=410 → x: 122 to 698
+           Bottom: 432px wide at y=550, centered on x=410 → x: 194 to 626
+           Corner radius top: 48px
+           Left slant: from (122+48,70) diagonal to (194,550) with corner arc at top
+           Right slant: from (698-48,70) diagonal to (626,550) with corner arc at top -->
+      <path d="
+        M 170,70
+        H 650 Q 698,70 698,118
+        L 626,550
+        H 194
+        L 122,118 Q 122,70 170,70 Z
+      " fill="#faf6ee" stroke="#000000" stroke-width="2.5"/>
+
+      <!-- SEAM ALLOWANCE: 60px inside -->
+      <!-- Approximate SA path: inset top left corner to 230,130; top right to 590,130;
+           bottom left to 254,490; bottom right to 566,490 -->
+      <path d="
+        M 222,130
+        H 598 Q 638,130 630,178
+        L 566,490
+        H 254
+        L 190,178 Q 182,130 222,130 Z
+      " fill="none" stroke="#555555" stroke-width="1.5" stroke-dasharray="8,5"/>
+
+      <!-- D-RING MARK: circle + crosshair at top center (x=410, y=100) -->
+      <circle cx="410" cy="102" r="20" fill="none" stroke="#000" stroke-width="2"/>
+      <circle cx="410" cy="102" r="5" fill="#000"/>
+      <line x1="410" y1="72" x2="410" y2="132" stroke="#000" stroke-width="1.5"/>
+      <line x1="380" y1="102" x2="440" y2="102" stroke="#000" stroke-width="1.5"/>
+      <text x="410" y="150" text-anchor="middle" font-size="11" fill="#000" font-weight="bold">D-RING CENTER</text>
+
+      <!-- GRAIN LINE: vertical double arrow -->
+      <line x1="410" y1="210" x2="410" y2="490"
+            stroke="#222" stroke-width="1.2" stroke-dasharray="4,4"/>
+      <polygon points="410,210 400,232 420,232" fill="#222"/>
+      <polygon points="410,490 400,468 420,468" fill="#222"/>
+      <text x="435" y="358" font-size="12" fill="#222" font-style="italic">GRAIN</text>
+
+      <!-- NOTCHES -->
+      <!-- Top center (between D-ring mark and cutting line) -->
+      <polygon points="410,70 400,90 420,90" fill="#000"/>
+      <!-- Bottom center -->
+      <polygon points="410,550 400,530 420,530" fill="#000"/>
+      <!-- Left side mid -->
+      <polygon points="168,310 188,302 188,318" fill="#000"/>
+      <!-- Right side mid -->
+      <polygon points="650,310 630,302 630,318" fill="#000"/>
+
+      <!-- PIECE LABEL -->
+      <text x="410" y="250" text-anchor="middle" font-size="20" font-weight="bold" fill="#2c1810">PIECE B</text>
+      <text x="410" y="278" text-anchor="middle" font-size="13" fill="#5c3d1e">CHEST PLATE</text>
+      <text x="410" y="302" text-anchor="middle" font-size="10" fill="#5c3d1e">Cut 2 outer · Cut 2 lining (flip for 2nd cut)</text>
+      <text x="410" y="380" text-anchor="middle" font-size="10" fill="#8b6914">Top edge sits against dog's sternum</text>
+      <text x="410" y="400" text-anchor="middle" font-size="10" fill="#8b6914">D-ring tab attaches at top center ⊕</text>
+
+      <!-- DIMENSIONS -->
+      <!-- Top width: 576px=6in -->
+      <line x1="122" y1="50" x2="698" y2="50" stroke="#8b6914" stroke-width="1.2"
+            marker-start="url(#arr3)" marker-end="url(#arr3)"/>
+      <text x="410" y="42" text-anchor="middle" font-size="12" fill="#8b6914">6 inches (top width)</text>
+      <!-- Bottom width: 432px=4.5in -->
+      <line x1="194" y1="572" x2="626" y2="572" stroke="#8b6914" stroke-width="1.2"
+            marker-start="url(#arr3)" marker-end="url(#arr3)"/>
+      <text x="410" y="590" text-anchor="middle" font-size="12" fill="#8b6914">4½ inches (bottom width)</text>
+      <!-- Height: 480px=5in -->
+      <line x1="724" y1="70" x2="724" y2="550" stroke="#8b6914" stroke-width="1.2"
+            marker-start="url(#arr3)" marker-end="url(#arr3)"/>
+      <text x="736" y="314" text-anchor="middle" font-size="12" fill="#8b6914"
+            transform="rotate(90,736,314)">5 inches</text>
+
+      <!-- CALIBRATION SQUARE -->
+      <rect x="692" y="586" width="96" height="96" fill="none" stroke="#cc3300" stroke-width="2.5"/>
+      <text x="740" y="582" text-anchor="middle" font-size="10" fill="#cc3300">◄─ 1 inch ─►</text>
+      <text x="689" y="642" font-size="9" fill="#cc3300" transform="rotate(-90,689,642)">1 inch</text>
+      <text x="740" y="697" text-anchor="middle" font-size="9" fill="#cc3300">CALIB. SQUARE</text>
+    </svg>
+  </div>
+
+  <div class="legend">
+    <div class="legend-item"><div class="legend-line-cut"></div> Cutting line (solid = cut here)</div>
+    <div class="legend-item"><div class="legend-line-sa"></div> Seam allowance ⅝″ (dashed = finished edge)</div>
+    <div class="legend-item">▼ Notch — match to opposing piece at assembly</div>
+    <div class="legend-item">⊕ D-ring tab placement center point</div>
+  </div>
+  <div class="calib-note">
+    ⚠ VERIFY SCALE: Measure the RED calibration square — it must be exactly 1.000 inch (25.4 mm). If not, reprint at 100% actual size, no scaling.
+  </div>
+</div>
+
+<!-- PAGE 5: STRAP CUTTING GUIDE -->
+<div class="page">
+  <div class="page-header">
+    <h2>Strap Cutting Guide (Rectangles — No Template Needed)</h2>
+    <span class="pg">Page 5 of 8</span>
+  </div>
 
   <div class="info-box">
-    <h3>How to Measure Your Dog</h3>
-    <p>Use a soft tape measure. <strong>Neck:</strong> base of neck, where collar sits + 1". <strong>Chest girth:</strong> widest part behind front legs. <strong>Back length:</strong> base of neck to base of tail. <strong>Belly girth:</strong> narrowest point behind rib cage. Add 1–2" for comfort ease.</p>
+    All straps are simple rectangles. Use a rotary cutter and ruler — no printed template required. Seam allowance is already included. Melt nylon webbing ends immediately after cutting to prevent fraying.
   </div>
 
-  <h3 style="margin-bottom:6px;">Full Size Chart — Vest Harness</h3>
-  <table>
-    <tr><th>Size</th><th>Weight</th><th>Neck Girth</th><th>Chest Girth</th><th>Back Length</th><th>Belly Girth</th></tr>
-    <tr><td>XS</td><td>5–12 lb</td><td>10–12"</td><td>12–16"</td><td>8–10"</td><td>10–14"</td></tr>
-    <tr><td>S</td><td>12–20 lb</td><td>12–14"</td><td>16–20"</td><td>10–12"</td><td>14–18"</td></tr>
-    <tr class="highlight"><td>M</td><td>20–35 lb</td><td>14–17"</td><td>20–24"</td><td>13–15"</td><td>18–22"</td></tr>
-    <tr class="highlight"><td>L</td><td>35–55 lb</td><td>17–20"</td><td>24–28"</td><td>15–18"</td><td>22–26"</td></tr>
-    <tr><td>XL</td><td>55–80 lb</td><td>20–23"</td><td>28–34"</td><td>18–22"</td><td>26–30"</td></tr>
-  </table>
-  <p class="small">★ Rows highlighted = sizes relevant for a 45 lb Brittany Spaniel.</p>
-
-  <h3 style="margin:12px 0 6px;">Brittany Spaniel (45 lb) — Specific Measurements</h3>
-  <table>
-    <tr><th>Measurement Point</th><th>Typical Range</th><th>Sample Dog (This Pattern)</th><th>Notes</th></tr>
-    <tr><td>Neck girth</td><td>15–18"</td><td>16" / 41 cm</td><td>At collar position</td></tr>
-    <tr><td>Chest girth</td><td>22–26"</td><td>24" / 61 cm</td><td>Behind front legs</td></tr>
-    <tr><td>Back length</td><td>14–17"</td><td>16" / 41 cm</td><td>Neck to tail base</td></tr>
-    <tr><td>Belly girth</td><td>19–23"</td><td>21" / 53 cm</td><td>Narrowest point</td></tr>
-    <tr><td>Chest depth</td><td>7–9"</td><td>8" / 20 cm</td><td>Sternum to spine</td></tr>
-    <tr><td>Between-legs width</td><td>4–6"</td><td>5" / 13 cm</td><td>Under-chest opening</td></tr>
-  </table>
-
-  <div class="col2 mt8">
-    <div class="info-box">
-      <h3>Sizing Up vs. Down</h3>
-      <p>If your dog falls between sizes, choose the <strong>larger size</strong> for chest girth and adjust length. It is easier to shorten straps than to lengthen them.</p>
-    </div>
-    <div class="info-box">
-      <h3>Scaling the Pattern</h3>
-      <p>Each size change ≈ 10% scale. To scale from M to L: multiply all cutting dimensions by <strong>1.10</strong>. Keep seam allowance at ½".</p>
-    </div>
-  </div>
-
-  <h3 style="margin:10px 0 6px;">Print Calibration Square</h3>
-  <div style="display:flex;align-items:center;gap:14px;margin-bottom:8px;">
-    <svg width="72" height="72" viewBox="0 0 72 72" xmlns="http://www.w3.org/2000/svg">
-      <rect x="1" y="1" width="70" height="70" fill="none" stroke="#8b5e3c" stroke-width="1.5"/>
-      <line x1="36" y1="1" x2="36" y2="71" stroke="#8b5e3c" stroke-width=".5" stroke-dasharray="3 2"/>
-      <line x1="1" y1="36" x2="71" y2="36" stroke="#8b5e3c" stroke-width=".5" stroke-dasharray="3 2"/>
-      <text x="36" y="42" text-anchor="middle" font-size="10" fill="#8b5e3c" font-family="Georgia">1" / 2.54 cm</text>
-    </svg>
-    <p class="small">Print at <strong>100% / Actual Size</strong> (no "fit to page"). Measure this box after printing — it must equal exactly <strong>1" × 1"</strong> (2.54 × 2.54 cm). Adjust printer scale if needed.</p>
-  </div>
-
-  <div class="page-footer">
-    <span>DIY1T · Dog Vest Harness Pattern</span>
-    <span>Brittany Spaniel (45 lb) · Page 2 of 7</span>
-  </div>
-</div>
-
-<!-- ══════════════════════════════════════════════
-     PAGE 3 — MATERIALS & SUPPLIES
-     ══════════════════════════════════════════════ -->
-<div class="page">
-  <h2>Materials &amp; Supplies</h2>
-  <p class="small mb8">Quantities listed are for a <strong>Size L (45 lb)</strong>. Add 10% for cutting error.</p>
-
-  <div class="mat-grid">
-    <div class="mat-card">
-      <h3>Outer Fabric</h3>
-      <ul>
-        <li><strong>½ yd (45 cm)</strong> — 420D Oxford Nylon or Cotton Canvas (58" wide)</li>
-        <li>Weight: 7–10 oz/sq yd medium-weight</li>
-        <li>Avoid stretch fabrics — straps must be stable</li>
-        <li>Prewash cotton canvas before cutting</li>
-        <li>Color: your choice — dark colors hide dirt</li>
-      </ul>
-    </div>
-    <div class="mat-card">
-      <h3>Lining / Inner Mesh</h3>
-      <ul>
-        <li><strong>½ yd (45 cm)</strong> — Spacer mesh or fleece</li>
-        <li>Spacer mesh: breathable, dries fast (best)</li>
-        <li>Polar fleece: soft, good for cooler climates</li>
-        <li>Avoid cotton terry — retains moisture</li>
-        <li>Same dimensions as outer fabric</li>
-      </ul>
-    </div>
-    <div class="mat-card">
-      <h3>Interfacing</h3>
-      <ul>
-        <li><strong>¼ yd (22 cm)</strong> — Woven fusible interfacing</li>
-        <li>Use on chest panel and back saddle only</li>
-        <li>Medium weight (1 oz/sq yd)</li>
-        <li>Iron-on, not sew-in</li>
-        <li>Cut same size as fabric pieces before assembly</li>
-      </ul>
-    </div>
-    <div class="mat-card">
-      <h3>Webbing &amp; Hardware</h3>
-      <ul>
-        <li><strong>80" (200 cm)</strong> — 1½" polypropylene webbing</li>
-        <li><strong>×1</strong> Duraflex side-release buckle 1½"</li>
-        <li><strong>×1</strong> Duraflex belly buckle 1" (optional second)</li>
-        <li><strong>×2</strong> Tri-glide / ladder-lock slides 1½"</li>
-        <li><strong>×1</strong> Welded D-ring 1" (leash attachment)</li>
-        <li><strong>×1</strong> O-ring 1" (optional back D-ring)</li>
-      </ul>
-    </div>
-    <div class="mat-card">
-      <h3>Thread &amp; Notions</h3>
-      <ul>
-        <li>Heavy-duty polyester thread (Gutermann Tera 80)</li>
-        <li>Upholstery thread for bar tacks &amp; D-ring tabs</li>
-        <li>⅛" (3 mm) webbing or ribbon for stay-stitching</li>
-        <li>Fabric-marking pen (water-erasable)</li>
-        <li>Iron-on velcro (optional — belly strap overlap)</li>
-      </ul>
-    </div>
-    <div class="mat-card">
-      <h3>Tools Required</h3>
-      <ul>
-        <li>Sewing machine with walking foot</li>
-        <li>Denim / heavy-duty needle (size 90/14 or 100/16)</li>
-        <li>Seam ripper, pins, wonder clips</li>
-        <li>Fabric scissors + small snips</li>
-        <li>Tape measure + ruler</li>
-        <li>Iron + pressing cloth</li>
-        <li>Lighter (seal webbing ends)</li>
-        <li>Awl or seam roller</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="danger-box">
-    <h3>⚠ Hardware Safety Note</h3>
-    <p>Use only <strong>rated hardware</strong> (Duraflex, Woojin, or equivalent). Never substitute craft-store plastic buckles — they can snap under leash tension. Bar-tack all D-ring tabs with <strong>box-X stitch</strong> (see Step 7) for safety.</p>
-  </div>
-
-  <div class="info-box" style="margin-bottom:0;">
-    <h3>Recommended Fabric: 420D Oxford Nylon</h3>
-    <p>Water-resistant, durable, easy to sew, available in many colors. Wash in cold with mild soap — machine wash gentle cycle or hand wash. Air dry. For everyday or outdoor use this is the top choice. <strong>Cotton canvas</strong> is an excellent beginner-friendly alternative (easy to press and sew, less slippery). Avoid any fabric with stretch.</p>
-  </div>
-
-  <div class="page-footer">
-    <span>DIY1T · Dog Vest Harness Pattern</span>
-    <span>Brittany Spaniel (45 lb) · Page 3 of 7</span>
-  </div>
-</div>
-
-<!-- ══════════════════════════════════════════════
-     PAGE 4 — CUT LIST
-     ══════════════════════════════════════════════ -->
-<div class="page">
-  <h2>Cut List — Size L (45 lb Dog)</h2>
-
-  <div class="cut-list-note">
-    <strong>All measurements include ½" (1.3 cm) seam allowance.</strong> Cut fabric on grain unless noted. Lining is cut from the same pieces as outer unless marked (Outer only) or (Lining only).
-  </div>
-
-  <table>
+  <table class="cut">
     <tr>
-      <th>Piece</th>
-      <th>Name</th>
-      <th>Cut from</th>
-      <th>Qty</th>
-      <th>Width</th>
-      <th>Length / Height</th>
-      <th>Notes</th>
+      <th>ID</th><th>Name</th><th>Width</th><th>Length</th><th>Qty</th><th>Material</th><th>Notes</th>
     </tr>
-    <tr><td><strong>A</strong></td><td>Chest / Belly Panel</td><td>Outer + Lining</td><td>×2</td><td>13"</td><td>10"</td><td>Interfacing on outer</td></tr>
-    <tr><td><strong>B</strong></td><td>Back Saddle Panel</td><td>Outer + Lining</td><td>×2</td><td>7"</td><td>14"</td><td>Interfacing on outer</td></tr>
-    <tr><td><strong>C</strong></td><td>Neck Strap</td><td>Outer + Lining</td><td>×2</td><td>3"</td><td>18"</td><td>Fold &amp; topstitch</td></tr>
-    <tr><td><strong>D</strong></td><td>Left Shoulder Strap</td><td>Outer + Lining</td><td>×2</td><td>3"</td><td>12"</td><td>Slight curve at top</td></tr>
-    <tr><td><strong>E</strong></td><td>Right Shoulder Strap</td><td>Outer + Lining</td><td>×2</td><td>3"</td><td>12"</td><td>Mirror of Piece D</td></tr>
-    <tr><td><strong>F</strong></td><td>Belly Strap Cover</td><td>Outer + Lining</td><td>×2</td><td>3"</td><td>22"</td><td>Houses webbing inside</td></tr>
-    <tr><td><strong>G</strong></td><td>D-ring Tab (leash)</td><td>Outer only</td><td>×2</td><td>2"</td><td>4"</td><td>Double layer, bar-tack</td></tr>
-    <tr><td><strong>H</strong></td><td>Webbing Tab (buckle end)</td><td>Outer only</td><td>×2</td><td>2"</td><td>3"</td><td>Folds over hardware</td></tr>
-    <tr><td><strong>I</strong></td><td>Webbing — Neck</td><td>1½" PP webbing</td><td>×1</td><td>1½"</td><td>20"</td><td>Seal ends with lighter</td></tr>
-    <tr><td><strong>J</strong></td><td>Webbing — Belly (adj.)</td><td>1½" PP webbing</td><td>×2</td><td>1½"</td><td>24" each</td><td>Tri-glide on each</td></tr>
-    <tr><td><strong>K</strong></td><td>Webbing — Chest loop</td><td>1½" PP webbing</td><td>×1</td><td>1½"</td><td>12"</td><td>Through chest D-ring</td></tr>
+    <tr><td class="piece-id">C1</td><td>Neck strap outer</td><td>2.5″</td><td>18″</td><td>2</td><td>Outer fabric</td><td>Straight grain</td></tr>
+    <tr><td class="piece-id">C2</td><td>Neck strap lining</td><td>2.5″</td><td>18″</td><td>2</td><td>Lining fabric</td><td>Straight grain</td></tr>
+    <tr><td class="piece-id">D1</td><td>Belly strap outer</td><td>2.5″</td><td>26″</td><td>2</td><td>Outer fabric</td><td>Straight grain</td></tr>
+    <tr><td class="piece-id">D2</td><td>Belly strap lining</td><td>2.5″</td><td>26″</td><td>2</td><td>Lining fabric</td><td>Straight grain</td></tr>
+    <tr><td class="piece-id">E1</td><td>D-ring tab</td><td>3″</td><td>5″</td><td>1</td><td>Outer fabric</td><td>Folds around D-ring hardware</td></tr>
+    <tr><td class="piece-id">W1</td><td>Neck webbing</td><td>1.5″</td><td>14″</td><td>2</td><td>Nylon webbing</td><td>Thread through buckle female end</td></tr>
+    <tr><td class="piece-id">W2</td><td>Belly webbing</td><td>1.5″</td><td>20″</td><td>2</td><td>Nylon webbing</td><td>Thread through buckle male + tri-glide</td></tr>
   </table>
 
-  <div class="col2 mt8">
-    <div>
-      <h3 style="margin-bottom:6px;">Fabric Cutting Layout</h3>
-      <svg viewBox="0 0 200 130" xmlns="http://www.w3.org/2000/svg" width="100%" style="border:1px solid var(--border);border-radius:6px;background:#f9f4ef;">
-        <!-- Fabric rectangle -->
-        <rect x="5" y="5" width="190" height="120" fill="#fff" stroke="#8b5e3c" stroke-width="1.2"/>
-        <text x="10" y="16" font-size="8" fill="#888">58" wide fabric — Fold edge at left</text>
-        <!-- Piece A -->
-        <rect x="8" y="20" width="52" height="40" fill="#d4a870" opacity=".5" stroke="#8b5e3c" stroke-width="1"/>
-        <text x="34" y="44" text-anchor="middle" font-size="9" fill="#8b5e3c" font-weight="bold">A</text>
-        <!-- Piece B -->
-        <rect x="64" y="20" width="28" height="56" fill="#c8a870" opacity=".5" stroke="#8b5e3c" stroke-width="1"/>
-        <text x="78" y="52" text-anchor="middle" font-size="9" fill="#8b5e3c" font-weight="bold">B</text>
-        <!-- Pieces C -->
-        <rect x="96" y="20" width="12" height="72" fill="#b89060" opacity=".5" stroke="#8b5e3c" stroke-width="1"/>
-        <text x="102" y="58" text-anchor="middle" font-size="8" fill="#8b5e3c" font-weight="bold">C</text>
-        <!-- Pieces D/E -->
-        <rect x="112" y="20" width="12" height="48" fill="#a87850" opacity=".5" stroke="#8b5e3c" stroke-width="1"/>
-        <text x="118" y="47" text-anchor="middle" font-size="8" fill="#8b5e3c">D</text>
-        <rect x="128" y="20" width="12" height="48" fill="#a87850" opacity=".5" stroke="#8b5e3c" stroke-width="1"/>
-        <text x="134" y="47" text-anchor="middle" font-size="8" fill="#8b5e3c">E</text>
-        <!-- Piece F -->
-        <rect x="8" y="64" width="88" height="12" fill="#906040" opacity=".5" stroke="#8b5e3c" stroke-width="1"/>
-        <text x="52" y="74" text-anchor="middle" font-size="8" fill="#8b5e3c">F — Belly Strap</text>
-        <!-- G H tabs -->
-        <rect x="144" y="20" width="16" height="16" fill="#c0a080" opacity=".6" stroke="#8b5e3c" stroke-width="1"/>
-        <text x="152" y="31" text-anchor="middle" font-size="7" fill="#8b5e3c">G</text>
-        <rect x="164" y="20" width="12" height="12" fill="#c0a080" opacity=".6" stroke="#8b5e3c" stroke-width="1"/>
-        <text x="170" y="29" text-anchor="middle" font-size="7" fill="#8b5e3c">H</text>
-        <!-- Selvage -->
-        <line x1="5" y1="118" x2="195" y2="118" stroke="#aaa" stroke-width=".8" stroke-dasharray="4 2"/>
-        <text x="10" y="126" font-size="7" fill="#aaa">Selvage edge</text>
+  <h3>Fabric Layout — Cutting Plan</h3>
+  <div style="display:flex;gap:0.2in;margin-top:0.08in;">
+    <div style="flex:1;">
+      <h4>Outer Fabric (½ yd × 44/45″ width)</h4>
+      <svg viewBox="0 0 400 220" width="100%" style="border:1px solid #ddd;background:#fff;">
+        <rect x="10" y="10" width="380" height="200" fill="#f0e8d8" stroke="#888" stroke-width="1.5"/>
+        <rect x="20" y="20" width="140" height="120" fill="#c8b08a" stroke="#5c3d1e" stroke-width="2"/>
+        <text x="90" y="78" text-anchor="middle" font-size="13" font-weight="bold" fill="#2c1810">A</text>
+        <text x="90" y="96" text-anchor="middle" font-size="9" fill="#5c3d1e">8″×7″</text>
+        <rect x="175" y="20" width="100" height="80" fill="#b09870" stroke="#5c3d1e" stroke-width="2"/>
+        <text x="225" y="62" text-anchor="middle" font-size="12" font-weight="bold" fill="#2c1810">B</text>
+        <text x="225" y="78" text-anchor="middle" font-size="9" fill="#5c3d1e">6″×5″</text>
+        <rect x="280" y="20" width="100" height="80" fill="#b09870" stroke="#5c3d1e" stroke-width="2"/>
+        <text x="330" y="62" text-anchor="middle" font-size="12" font-weight="bold" fill="#2c1810">B flip</text>
+        <rect x="175" y="112" width="205" height="32" fill="#a08860" stroke="#5c3d1e" stroke-width="2"/>
+        <text x="277" y="132" text-anchor="middle" font-size="9" fill="#2c1810">C1 (×2) neck strap outer 2.5″×18″</text>
+        <rect x="175" y="152" width="205" height="32" fill="#a08860" stroke="#5c3d1e" stroke-width="2"/>
+        <text x="277" y="172" text-anchor="middle" font-size="9" fill="#2c1810">D1 (×2) belly strap outer 2.5″×26″</text>
+        <rect x="20" y="150" width="45" height="35" fill="#c8b08a" stroke="#5c3d1e" stroke-width="2"/>
+        <text x="43" y="171" text-anchor="middle" font-size="9" fill="#2c1810">E1</text>
       </svg>
     </div>
-    <div>
-      <h3 style="margin-bottom:6px;">Yardage Summary</h3>
-      <table style="font-size:11px;">
-        <tr><th>Material</th><th>Qty</th></tr>
-        <tr><td>Outer fabric (58" wide)</td><td>½ yd</td></tr>
-        <tr><td>Lining / mesh (58" wide)</td><td>½ yd</td></tr>
-        <tr><td>Fusible interfacing</td><td>¼ yd</td></tr>
-        <tr><td>1½" PP webbing total</td><td>80" / ~2.2 yd</td></tr>
-        <tr><td>1" PP webbing (optional)</td><td>24"</td></tr>
-      </table>
-      <div class="info-box mt8" style="font-size:11px;">
-        <strong>Tip:</strong> Cut all pieces from folded fabric when symmetrical. Mark notches with a fabric pen — do not cut deep notches into structural pieces.
-      </div>
+    <div style="flex:1;">
+      <h4>Lining Fabric (½ yd × 44/45″ width)</h4>
+      <svg viewBox="0 0 400 220" width="100%" style="border:1px solid #ddd;background:#fff;">
+        <rect x="10" y="10" width="380" height="200" fill="#e8f0f8" stroke="#888" stroke-width="1.5"/>
+        <rect x="20" y="20" width="140" height="120" fill="#b0c8e0" stroke="#2c5080" stroke-width="2"/>
+        <text x="90" y="78" text-anchor="middle" font-size="12" font-weight="bold" fill="#2c1810">A lining</text>
+        <text x="90" y="94" text-anchor="middle" font-size="9" fill="#2c5080">8″×7″</text>
+        <rect x="175" y="20" width="100" height="80" fill="#90b0d0" stroke="#2c5080" stroke-width="2"/>
+        <text x="225" y="65" text-anchor="middle" font-size="11" font-weight="bold" fill="#2c1810">B ln</text>
+        <rect x="280" y="20" width="100" height="80" fill="#90b0d0" stroke="#2c5080" stroke-width="2"/>
+        <text x="330" y="65" text-anchor="middle" font-size="11" font-weight="bold" fill="#2c1810">B ln</text>
+        <rect x="175" y="112" width="205" height="32" fill="#80a0c0" stroke="#2c5080" stroke-width="2"/>
+        <text x="277" y="132" text-anchor="middle" font-size="9" fill="#2c1810">C2 (×2) neck lining 2.5″×18″</text>
+        <rect x="175" y="152" width="205" height="32" fill="#80a0c0" stroke="#2c5080" stroke-width="2"/>
+        <text x="277" y="172" text-anchor="middle" font-size="9" fill="#2c1810">D2 (×2) belly lining 2.5″×26″</text>
+      </svg>
     </div>
   </div>
 
-  <div class="page-footer">
-    <span>DIY1T · Dog Vest Harness Pattern</span>
-    <span>Brittany Spaniel (45 lb) · Page 4 of 7</span>
-  </div>
+  <h3>Hardware Finishing</h3>
+  <p>Cut webbing W1 and W2 to length. Immediately after cutting, hold each end near a lighter flame for 1–2 seconds to melt and seal nylon fibers — do not burn, just melt. Thread W1 through the buckle female end and fold back 1.5″; stitch a box to secure. Thread W2 through one tri-glide and one buckle male end before sewing into the belly strap.</p>
 </div>
 
-<!-- ══════════════════════════════════════════════
-     PAGE 5 — STEP-BY-STEP INSTRUCTIONS
-     ══════════════════════════════════════════════ -->
+<!-- PAGE 6: CONSTRUCTION STEPS 1–5 -->
 <div class="page">
-  <h2>Step-by-Step Assembly</h2>
-  <p class="small mb8">Stitch length: <strong>3.0 mm</strong> for seams; <strong>2.5 mm</strong> for topstitching. Backstitch at all start/end points.</p>
+  <div class="page-header">
+    <h2>Construction — Steps 1–5</h2>
+    <span class="pg">Page 6 of 8</span>
+  </div>
+  <div class="info-box">Use ⅝″ seam allowance throughout unless noted. Sew with right sides together (RST) unless noted. Backstitch at start and end of every seam. Press seams open unless otherwise stated.</div>
 
   <div class="step">
     <div class="step-num">1</div>
     <div class="step-body">
-      <h3>Fuse Interfacing to Chest &amp; Back Panels</h3>
-      <p>Iron fusible interfacing (Pieces A and B — outer only) on the wrong side. Use a damp press cloth and medium heat. Let cool completely before handling. This stabilizes the panels for hardware attachment.</p>
+      <h4>Prepare Foam Layer for Piece A</h4>
+      <p>Lay your foam piece on the wrong side of outer fabric A. The foam is ⅝″ smaller on all sides (no seam allowance). Spray-baste the foam to the wrong side of the outer fabric. From this point forward, treat the outer + foam unit as a single layer.</p>
+      <p class="tip">Tip: Use a walking foot for all foam layers — it prevents the foam from shifting during stitching.</p>
     </div>
   </div>
 
   <div class="step">
     <div class="step-num">2</div>
     <div class="step-body">
-      <h3>Sew Shoulder Straps (D + E)</h3>
-      <p>Place outer and lining pieces right-sides together. Sew around 3 sides leaving one short end open. Clip corners, turn right-side out, press flat. Topstitch ⅛" from all sewn edges. Repeat for both straps.</p>
-      <div class="stitch-tip"><strong>Stitch tip:</strong> Use a walking foot on straps to prevent shifting between fabric layers.</div>
+      <h4>Sew Neck Straps (C1 + C2 → ×2 total)</h4>
+      <p>Place one C1 (outer) and one C2 (lining) RST. Sew along both long edges with ⅝″ SA, leaving both short ends open. Turn right side out using a bodkin or safety pin. Press flat so the seam falls exactly at the edge. Topstitch ¼″ from each long edge. Insert webbing W1 into the strap tube, threading it through the buckle female end first. Fold back 1.5″ of webbing at the buckle and sew a box-stitch to lock it. Repeat for the second neck strap.</p>
+      <p class="tip">Tip: If webbing is hard to thread, attach a safety pin to the end and push it through.</p>
     </div>
   </div>
 
   <div class="step">
     <div class="step-num">3</div>
     <div class="step-body">
-      <h3>Assemble Neck Strap (C)</h3>
-      <p>Thread webbing Piece I through one tri-glide slider. Fold fabric Piece C lengthwise, encasing webbing. Sew along long edges. Topstitch ⅛" from both sides. Leave ends open for buckle attachment in Step 6.</p>
+      <h4>Sew Belly Straps (D1 + D2 → ×2 total)</h4>
+      <p>Sew D1 + D2 RST along both long edges with ⅝″ SA. Turn right side out. Press. Topstitch ¼″ from each long edge. Thread webbing W2 through one tri-glide slide first, then through the buckle male end. Fold back and box-stitch the webbing at the buckle end. Leave the tri-glide free to slide for adjustment. Repeat for second belly strap.</p>
     </div>
   </div>
 
   <div class="step">
     <div class="step-num">4</div>
     <div class="step-body">
-      <h3>Build Chest Panel (A)</h3>
-      <p>Place lining on outer, wrong sides together. Baste ¼" around perimeter. Mark positions for D-ring tab (center top) and shoulder strap attachment points (each upper corner). Stay-stitch attachment points with a small rectangle of webbing fabric underneath for reinforcement.</p>
-      <div class="stitch-tip"><strong>Stitch tip:</strong> Walk the needle manually over thick spots near hardware. Never rush — needle breakage is common on dense areas.</div>
+      <h4>Make D-Ring Tab (E1)</h4>
+      <p>Fold E1 in half lengthwise RST (now 1.5″ × 5″). Sew the long raw edge with ⅝″ SA. Turn right side out. Press so the seam is centered on one flat side. Thread the D-ring onto the tube. Fold the tube in half so both short raw ends meet. Baste together ¼″ from the raw ends. The D-ring hangs from the fold end. Set aside.</p>
     </div>
   </div>
 
   <div class="step">
     <div class="step-num">5</div>
     <div class="step-body">
-      <h3>Build Back Saddle Panel (B)</h3>
-      <p>Same as Step 4. Mark center spine line. At top center, fold Piece G (D-ring tab) in half over O-ring (optional back leash point), pin in place. Baste D-ring tab at ⅜".</p>
+      <h4>Baste Straps to Back Saddle (Piece A)</h4>
+      <p>Lay outer A (foam side down) right side up on your work surface. Using the strap slot marks (⊠) as guides, position straps: one neck strap raw end at the top-left slot, one at the top-right slot; one belly strap raw end at the bottom-left slot, one at the bottom-right slot. Each strap end should extend 1″ inward past the seam allowance dashed line. The strap body points outward (off the edge of the piece). Baste each strap ¼″ from the raw edge.</p>
+      <p>Position the D-ring tab at the top center notch, raw/basted end pointing inward, fold (with D-ring) pointing outward. Baste in place ¼″ from raw end.</p>
+      <p class="tip">Double-check: when you fold the straps inward, they should be fully enclosed. The strap buckle ends should be clear of the seam allowance area.</p>
     </div>
+  </div>
+</div>
+
+<!-- PAGE 7: CONSTRUCTION STEPS 6–10 -->
+<div class="page">
+  <div class="page-header">
+    <h2>Construction — Steps 6–10</h2>
+    <span class="pg">Page 7 of 8</span>
   </div>
 
   <div class="step">
     <div class="step-num">6</div>
     <div class="step-body">
-      <h3>Attach Shoulder Straps to Chest Panel</h3>
-      <p>Insert raw end of Piece D into upper-left corner of Piece A, tucking ½" inside. Sew across with two parallel rows of stitching. Repeat for Piece E on upper-right corner. Connect the other end of each shoulder strap to the corresponding position on Back Saddle (Piece B).</p>
+      <h4>Sew Back Saddle — Lining Sandwich</h4>
+      <p>Place lining A on top of outer A, RST — right sides facing each other, with all straps and the D-ring tab sandwiched between the layers. Pin carefully around the perimeter, keeping strap ends inside the seam allowance.</p>
+      <p>Sew around the entire perimeter with ⅝″ SA. <strong>Leave a 4″ opening at the bottom edge</strong> between the two bottom strap slots. Clip all curved corners every ½″ to reduce bulk. Grade seam allowances (trim lining to ⅜″, outer to ½″) around curves. Turn right side out through the opening. Push all corners out with a chopstick. Press flat. Ladder-stitch or slip-stitch the opening closed. Topstitch ¼″ from the entire perimeter.</p>
+      <p class="tip">Tip: Use a hammer to flatten thick seam intersections before topstitching over the strap attachment points.</p>
     </div>
   </div>
 
   <div class="step">
     <div class="step-num">7</div>
     <div class="step-body">
-      <h3>Attach D-ring Tab (Leash Point) — BOX-X STITCH REQUIRED</h3>
-      <p>Fold Piece G double over D-ring. Insert into center-top of Chest Panel A, tucking ¾" inside. Sew a <strong>box-X stitch</strong>: sew a ¾" × ¾" square, then an X through the center. Use upholstery thread and stitch twice. <strong>This is the highest-stress point of the harness — do not skip.</strong></p>
-      <div class="stitch-tip"><strong>Box-X stitch:</strong> Box (4 sides) + X (diagonal) = 8 passes of thread over D-ring tab. Minimum 2 complete passes.</div>
+      <h4>Reinforce All Strap Attachment Points</h4>
+      <p>On the right side, sew a box-stitch (1″ × 1″ square with an X through it) over each of the four strap slot locations. Use a jeans needle size 100/16, stitch length 2.5mm. Sew the rectangle, then both diagonals. This distributes harness load across a large area rather than a single stitch line.</p>
+      <p>Also sew a reinforcing box-stitch over the D-ring tab at top center. Sew through all layers.</p>
     </div>
   </div>
 
   <div class="step">
     <div class="step-num">8</div>
     <div class="step-body">
-      <h3>Build &amp; Attach Belly Strap (F + webbing J)</h3>
-      <p>Thread each webbing piece (Piece J) through a tri-glide slider. Fold Piece F lengthwise over webbing, encasing it. Sew both long edges. Attach one end to lower-left of Chest Panel A and one end to lower-right, with side-release buckle halves. Topstitch ⅛" along all edges of belly strap.</p>
+      <h4>Assemble Chest Plate (Piece B)</h4>
+      <p>Stack: B outer (right side up) → B lining (right side down) on top → second B outer (right side up) on the bottom. Or simply sew one outer + one lining RST around all edges with ⅝″ SA, leaving a 3″ opening at the bottom straight edge. Clip corners; clip curves. Turn right side out. Press. Topstitch ¼″ around perimeter. Close the opening by hand or machine.</p>
+      <p>Align the D-ring tab on the right side of the chest plate at the top center D-ring mark. The D-ring faces upward; raw basted ends overlap the top edge by 1″. Topstitch a 1″ × 1″ box-stitch to secure the tab firmly through all layers.</p>
     </div>
   </div>
 
   <div class="step">
     <div class="step-num">9</div>
     <div class="step-body">
-      <h3>Final Finishing &amp; Topstitching</h3>
-      <p>Topstitch ¼" around perimeter of both Chest and Back panels. This closes any gaps and gives a professional finish. Trim all thread tails. Seal all webbing ends with a lighter (melt briefly — don't hold flame to finished fabric). Test all buckles and sliders for smooth operation before fitting to dog.</p>
-      <div class="stitch-tip"><strong>Pro tip:</strong> Edge-stitch the panels in a contrasting thread color for a decorative finish — it also strengthens the outer edge seam.</div>
+      <h4>Connect Chest Plate to Saddle — First Fit</h4>
+      <p>Thread each neck strap (attached to the saddle top) through the corresponding buckle female end. Connect each buckle female to its matching belly strap buckle male. With both sides buckled, the harness forms a vest shape: saddle on top, chest plate hanging below, two leg openings naturally formed on each side where neck strap meets belly strap.</p>
+      <p>Try the harness on the dog: one front leg steps through the left leg opening, the other through the right, then buckle at the chest. Slide the tri-glide adjusters until all straps are snug with a two-finger gap.</p>
+      <p class="tip">The two leg openings form naturally: each gap between the neck strap and belly strap on each side is where the dog's foreleg passes through.</p>
     </div>
   </div>
 
-  <div class="page-footer">
-    <span>DIY1T · Dog Vest Harness Pattern</span>
-    <span>Brittany Spaniel (45 lb) · Page 5 of 7</span>
+  <div class="step">
+    <div class="step-num">10</div>
+    <div class="step-body">
+      <h4>Final Adjustment and Finishing</h4>
+      <p>With the harness fitted and adjusted, check all points:</p>
+      <ul style="font-size:10pt;padding-left:1.2em;line-height:1.7;color:#2c1810;">
+        <li>Two flat fingers slide easily under any strap — not more, not fewer</li>
+        <li>D-ring sits at the center of the dog's back</li>
+        <li>Chest plate rests flat against the sternum — not up at the throat</li>
+        <li>Saddle does not slide left or right along the spine</li>
+        <li>Dog can walk, sit, and lie down without restriction</li>
+        <li>No rubbing at the armpits (front leg openings)</li>
+      </ul>
+      <p>Mark the final strap positions. Remove harness. Trim excess strap length to 1″ past each buckle. Melt all nylon webbing cut ends. If desired, add reflective tape or embroidery on the saddle panel before assembly.</p>
+    </div>
   </div>
 </div>
 
-<!-- ══════════════════════════════════════════════
-     PAGE 6 — PATTERN PIECE DIAGRAMS (1:5 scale)
-     ══════════════════════════════════════════════ -->
+<!-- PAGE 8: FIT GUIDE & TROUBLESHOOTING -->
 <div class="page">
-  <h2>Pattern Piece Diagrams — 1:5 Scale</h2>
-  <p class="small mb8">Diagrams shown at 1:5 scale for reference only. Print the PDF at 100% for full-size pieces. Grain lines (dashed arrows) run parallel to selvage. Notches (▼) indicate matching points.</p>
-
-  <svg style="display:none">
-    <defs>
-      <marker id="arrow" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
-        <path d="M0,0 L0,6 L6,3 z" fill="#2c1a0e"/>
-      </marker>
-    </defs>
-  </svg>
-
-  <div class="pattern-grid">
-    <!-- PIECE A — Chest Panel -->
-    <div class="pattern-card">
-      <svg viewBox="0 0 130 100" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <marker id="a1" markerWidth="5" markerHeight="5" refX="2.5" refY="2.5" orient="auto">
-            <path d="M0,0 L0,5 L5,2.5 z" fill="#2c1a0e"/>
-          </marker>
-        </defs>
-        <!-- Piece outline with rounded lower corners -->
-        <path d="M10,10 L120,10 L120,80 Q120,90 110,90 L20,90 Q10,90 10,80 Z" fill="#f5efe6" stroke="#8b5e3c" stroke-width="1.5"/>
-        <!-- Seam allowance dashed line -->
-        <path d="M14,14 L116,14 L116,76 Q116,86 108,86 L22,86 Q14,86 14,76 Z" fill="none" stroke="#8b5e3c" stroke-width=".6" stroke-dasharray="3 2"/>
-        <!-- Grain line -->
-        <line x1="65" y1="20" x2="65" y2="82" stroke="#2c1a0e" stroke-width=".8" stroke-dasharray="4 2" marker-end="url(#a1)" marker-start="url(#a1)"/>
-        <!-- Notches -->
-        <polygon points="10,45 6,41 6,49" fill="#2c1a0e"/>
-        <polygon points="120,45 124,41 124,49" fill="#2c1a0e"/>
-        <polygon points="65,10 61,6 69,6" fill="#2c1a0e"/>
-        <!-- Label -->
-        <text x="65" y="52" text-anchor="middle" font-size="12" fill="#8b5e3c" font-weight="bold" font-family="Georgia">A</text>
-        <!-- Dimensions -->
-        <text x="65" y="64" text-anchor="middle" font-size="8" fill="#888" font-family="Arial">13" × 10"</text>
-        <!-- D-ring position marker -->
-        <circle cx="65" cy="16" r="3" fill="none" stroke="#888" stroke-width="1.2"/>
-        <text x="65" y="8" text-anchor="middle" font-size="7" fill="#888" font-family="Arial">D-ring</text>
-      </svg>
-      <div class="piece-label">Piece A — Chest / Belly Panel</div>
-      <div class="piece-dim">Cut ×2 Outer + ×2 Lining · 13" × 10"</div>
-    </div>
-
-    <!-- PIECE B — Back Saddle -->
-    <div class="pattern-card">
-      <svg viewBox="0 0 80 130" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <marker id="a2" markerWidth="5" markerHeight="5" refX="2.5" refY="2.5" orient="auto">
-            <path d="M0,0 L0,5 L5,2.5 z" fill="#2c1a0e"/>
-          </marker>
-        </defs>
-        <rect x="10" y="10" width="58" height="110" rx="6" fill="#f5efe6" stroke="#8b5e3c" stroke-width="1.5"/>
-        <rect x="14" y="14" width="50" height="102" rx="4" fill="none" stroke="#8b5e3c" stroke-width=".6" stroke-dasharray="3 2"/>
-        <line x1="39" y1="20" x2="39" y2="114" stroke="#2c1a0e" stroke-width=".8" stroke-dasharray="4 2" marker-end="url(#a2)" marker-start="url(#a2)"/>
-        <polygon points="39,10 35,6 43,6" fill="#2c1a0e"/>
-        <polygon points="39,120 35,124 43,124" fill="#2c1a0e"/>
-        <text x="39" y="68" text-anchor="middle" font-size="12" fill="#8b5e3c" font-weight="bold" font-family="Georgia">B</text>
-        <text x="39" y="80" text-anchor="middle" font-size="8" fill="#888" font-family="Arial">7" × 14"</text>
-      </svg>
-      <div class="piece-label">Piece B — Back Saddle Panel</div>
-      <div class="piece-dim">Cut ×2 Outer + ×2 Lining · 7" × 14"</div>
-    </div>
-
-    <!-- PIECE C — Neck Strap -->
-    <div class="pattern-card">
-      <svg viewBox="0 0 190 40" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <marker id="a3" markerWidth="5" markerHeight="5" refX="2.5" refY="2.5" orient="auto">
-            <path d="M0,0 L0,5 L5,2.5 z" fill="#2c1a0e"/>
-          </marker>
-        </defs>
-        <rect x="5" y="8" width="180" height="24" rx="3" fill="#f5efe6" stroke="#8b5e3c" stroke-width="1.5"/>
-        <rect x="8" y="11" width="174" height="18" fill="none" stroke="#8b5e3c" stroke-width=".6" stroke-dasharray="3 2"/>
-        <line x1="15" y1="20" x2="175" y2="20" stroke="#2c1a0e" stroke-width=".8" stroke-dasharray="4 2" marker-end="url(#a3)" marker-start="url(#a3)"/>
-        <text x="95" y="24" text-anchor="middle" font-size="9" fill="#8b5e3c" font-weight="bold" font-family="Georgia">C  —  3" × 18"</text>
-      </svg>
-      <div class="piece-label">Piece C — Neck Strap</div>
-      <div class="piece-dim">Cut ×2 Outer + ×2 Lining · 3" × 18"</div>
-    </div>
-
-    <!-- PIECES D/E — Shoulder Straps -->
-    <div class="pattern-card">
-      <svg viewBox="0 0 60 110" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <marker id="a4" markerWidth="5" markerHeight="5" refX="2.5" refY="2.5" orient="auto">
-            <path d="M0,0 L0,5 L5,2.5 z" fill="#2c1a0e"/>
-          </marker>
-        </defs>
-        <!-- Slight curve at top -->
-        <path d="M10,10 Q12,8 20,8 L40,8 Q50,8 50,18 L50,100 L10,100 Z" fill="#f5efe6" stroke="#8b5e3c" stroke-width="1.5"/>
-        <path d="M13,13 Q14,11 20,11 L38,11 Q47,11 47,19 L47,97 L13,97 Z" fill="none" stroke="#8b5e3c" stroke-width=".6" stroke-dasharray="3 2"/>
-        <line x1="30" y1="18" x2="30" y2="92" stroke="#2c1a0e" stroke-width=".8" stroke-dasharray="4 2" marker-end="url(#a4)" marker-start="url(#a4)"/>
-        <text x="30" y="58" text-anchor="middle" font-size="12" fill="#8b5e3c" font-weight="bold" font-family="Georgia">D/E</text>
-        <text x="30" y="70" text-anchor="middle" font-size="8" fill="#888" font-family="Arial">3"×12"</text>
-        <text x="30" y="80" text-anchor="middle" font-size="7" fill="#aaa" font-family="Arial">E = mirror</text>
-      </svg>
-      <div class="piece-label">Pieces D &amp; E — Shoulder Straps</div>
-      <div class="piece-dim">Cut ×2 each Outer + Lining · 3" × 12" (E = mirror of D)</div>
-    </div>
-
-    <!-- PIECE F — Belly Strap -->
-    <div class="pattern-card">
-      <svg viewBox="0 0 220 40" xmlns="http://www.w3.org/2000/svg">
-        <rect x="5" y="8" width="210" height="24" rx="3" fill="#f5efe6" stroke="#8b5e3c" stroke-width="1.5"/>
-        <rect x="8" y="11" width="204" height="18" fill="none" stroke="#8b5e3c" stroke-width=".6" stroke-dasharray="3 2"/>
-        <text x="110" y="24" text-anchor="middle" font-size="9" fill="#8b5e3c" font-weight="bold" font-family="Georgia">F  —  Belly Strap  —  3" × 22"</text>
-      </svg>
-      <div class="piece-label">Piece F — Belly Strap Cover</div>
-      <div class="piece-dim">Cut ×2 Outer + ×2 Lining · 3" × 22"</div>
-    </div>
-
-    <!-- PIECE G — D-ring Tab -->
-    <div class="pattern-card">
-      <svg viewBox="0 0 60 55" xmlns="http://www.w3.org/2000/svg">
-        <rect x="10" y="8" width="38" height="40" rx="2" fill="#f5efe6" stroke="#8b5e3c" stroke-width="1.5"/>
-        <rect x="13" y="11" width="32" height="34" fill="none" stroke="#8b5e3c" stroke-width=".6" stroke-dasharray="3 2"/>
-        <!-- Box-X mark -->
-        <rect x="22" y="20" width="14" height="14" fill="none" stroke="#c8762a" stroke-width="1"/>
-        <line x1="22" y1="20" x2="36" y2="34" stroke="#c8762a" stroke-width=".8"/>
-        <line x1="36" y1="20" x2="22" y2="34" stroke="#c8762a" stroke-width=".8"/>
-        <text x="29" y="52" text-anchor="middle" font-size="9" fill="#8b5e3c" font-family="Georgia">G</text>
-      </svg>
-      <div class="piece-label">Piece G — D-ring Tab</div>
-      <div class="piece-dim">Cut ×2 Outer only · 2" × 4" · Box-X stitch area shown</div>
-    </div>
+  <div class="page-header">
+    <h2>Fit Guide &amp; Troubleshooting</h2>
+    <span class="pg">Page 8 of 8</span>
   </div>
-
-  <div class="page-footer">
-    <span>DIY1T · Dog Vest Harness Pattern</span>
-    <span>Brittany Spaniel (45 lb) · Page 6 of 7</span>
-  </div>
-</div>
-
-<!-- ══════════════════════════════════════════════
-     PAGE 7 — SAFETY, CARE & TROUBLESHOOTING
-     ══════════════════════════════════════════════ -->
-<div class="page">
-  <h2>Safety, Fit &amp; Care</h2>
-
-  <div class="col2">
+  <div class="two-col">
     <div>
-      <h3 style="margin-bottom:8px;">Safety Checklist — Before Each Use</h3>
-      <ul class="checklist">
-        <li>All buckles click and lock positively</li>
-        <li>Tri-glide sliders move but hold under tension</li>
-        <li>D-ring tab stitching is intact (box-X visible)</li>
-        <li>No fraying on webbing ends</li>
-        <li>Shoulder strap seams have no pops</li>
-        <li>Belly strap length is symmetrical left/right</li>
-        <li>Two-finger rule: 2 fingers fit under all straps</li>
-        <li>No chafing marks on dog's armpits or chest</li>
-        <li>D-ring moves freely (not stitched down)</li>
-        <li>No visible hardware corrosion</li>
-      </ul>
+      <h3>How the Harness Should Fit</h3>
+      <svg viewBox="0 0 320 265" width="100%" style="border:1px solid #ddd;background:#fff;margin-bottom:0.1in;">
+        <!-- Simplified dog silhouette -->
+        <ellipse cx="165" cy="155" rx="115" ry="58" fill="#e8d5b0" stroke="#5c3d1e" stroke-width="2"/>
+        <ellipse cx="58" cy="122" rx="38" ry="30" fill="#e8d5b0" stroke="#5c3d1e" stroke-width="2"/>
+        <line x1="100" y1="206" x2="94" y2="248" stroke="#5c3d1e" stroke-width="8" stroke-linecap="round"/>
+        <line x1="132" y1="208" x2="126" y2="250" stroke="#5c3d1e" stroke-width="8" stroke-linecap="round"/>
+        <line x1="200" y1="208" x2="206" y2="250" stroke="#5c3d1e" stroke-width="8" stroke-linecap="round"/>
+        <line x1="232" y1="206" x2="238" y2="248" stroke="#5c3d1e" stroke-width="8" stroke-linecap="round"/>
+        <!-- Saddle A on back -->
+        <rect x="130" y="93" width="95" height="58" rx="8" fill="#c8a96e" stroke="#2c1810" stroke-width="2.2" opacity="0.9"/>
+        <text x="177" y="126" text-anchor="middle" font-size="10" font-weight="bold" fill="#2c1810">SADDLE A</text>
+        <!-- D-ring -->
+        <circle cx="177" cy="97" r="7" fill="none" stroke="#000" stroke-width="2"/>
+        <text x="177" y="88" text-anchor="middle" font-size="8" fill="#000">D</text>
+        <!-- Chest plate B -->
+        <ellipse cx="92" cy="150" rx="24" ry="20" fill="#a08860" stroke="#2c1810" stroke-width="2.2" opacity="0.9"/>
+        <text x="92" y="154" text-anchor="middle" font-size="8" font-weight="bold" fill="#2c1810">CHEST B</text>
+        <!-- Straps connecting them -->
+        <line x1="92" y1="130" x2="130" y2="100" stroke="#5c3d1e" stroke-width="4" stroke-linecap="round"/>
+        <line x1="92" y1="170" x2="130" y2="145" stroke="#5c3d1e" stroke-width="4" stroke-linecap="round"/>
+        <!-- Buckles -->
+        <rect x="108" y="92" width="14" height="10" fill="#888" stroke="#000" stroke-width="1"/>
+        <text x="115" y="101" text-anchor="middle" font-size="6" fill="white">BK</text>
+        <rect x="108" y="134" width="14" height="10" fill="#888" stroke="#000" stroke-width="1"/>
+        <text x="115" y="143" text-anchor="middle" font-size="6" fill="white">BK</text>
+        <!-- 2-finger label -->
+        <line x1="225" y1="150" x2="250" y2="150" stroke="#cc3300" stroke-width="1.5" stroke-dasharray="3,2"/>
+        <text x="254" y="153" font-size="8" fill="#cc3300">2-finger gap</text>
+        <text x="161" y="22" text-anchor="middle" font-size="10" font-weight="bold" fill="#2c1810">Correct Fit — Side View</text>
+      </svg>
+
+      <table class="mat">
+        <tr><th>Fit Check</th><th>Correct / Adjust</th></tr>
+        <tr><td>Finger gap under any strap</td><td>Fit 2 flat fingers — no more, no fewer</td></tr>
+        <tr><td>D-ring position</td><td>Center of back — not sliding toward neck</td></tr>
+        <tr><td>Chest plate</td><td>Flat against sternum — not at throat</td></tr>
+        <tr><td>Saddle movement</td><td>Should not slide or rotate while walking</td></tr>
+        <tr><td>Leg opening</td><td>Dog lifts leg naturally; no armpit rubbing</td></tr>
+        <tr><td>Post-walk check</td><td>No redness, no hair rubbing, no sores</td></tr>
+      </table>
     </div>
     <div>
-      <div class="info-box">
-        <h3>Brittany Spaniel Fit Notes</h3>
-        <p>Brittanys have deep chests and active builds. <strong>Key fit points:</strong></p>
-        <ul style="font-size:11px;margin-top:4px;padding-left:14px;">
-          <li>Chest panel should sit 2" behind front legs</li>
-          <li>Back saddle should NOT reach tail base</li>
-          <li>Shoulder straps should not cross the shoulder blade (scapula) — stay medial</li>
-          <li>Allow full shoulder extension for running and jumping</li>
-          <li>Recheck fit after washing — fabric may shrink slightly</li>
-        </ul>
+      <h3>Troubleshooting</h3>
+      <h4>Harness slips forward (toward head)</h4>
+      <p>Tighten the belly straps. If persistent, shorten C1 (neck strap) by 1″ and re-sew the buckle end.</p>
+      <h4>Saddle rotates to one side</h4>
+      <p>Adjust tri-glide on the lighter side to even tension. All four straps should have equal tension when worn.</p>
+      <h4>Dog resists stepping in</h4>
+      <p>Practice with treats. Dog puts one front leg into one leg opening, then the other. Never lift and force — this defeats the step-in design.</p>
+      <h4>Strap digs into armpit</h4>
+      <p>Remake C and D straps at 3″ wide with a thin padding layer inside before turning right side out.</p>
+      <h4>Machine skips stitches at thick layers</h4>
+      <p>Change to a fresh jeans needle (100/16). Hammer down bulky seam intersections first. Use the hand wheel to walk over the thickest point.</p>
+
+      <h3>Sizing for Other Breeds</h3>
+      <table class="mat">
+        <tr><th>Dog size</th><th>Adjust</th></tr>
+        <tr><td>Under 25 lb</td><td>Scale pieces 75%, cut straps 4″ shorter</td></tr>
+        <tr><td>25–40 lb</td><td>Use pattern; shorten straps 2″</td></tr>
+        <tr><td>40–55 lb</td><td>This pattern — use as-is</td></tr>
+        <tr><td>55–80 lb</td><td>Add ½″ to all SA before cutting; lengthen straps 3″</td></tr>
+        <tr><td>Over 80 lb</td><td>Scale up 125%, use 2″ hardware throughout</td></tr>
+      </table>
+
+      <div class="warn-box" style="margin-top:0.1in;">
+        <strong>Safety:</strong> This is a walking/activity harness, not a crash-tested car restraint. For car travel, use a CPS-certified safety harness.
       </div>
-      <div class="danger-box mt8">
-        <h3>⚠ Not a Restraint Device</h3>
-        <p>This harness is designed for <strong>walking and control</strong>, not vehicle restraint. For car travel use a crash-tested harness certified to FMVSS 213.</p>
+      <div class="info-box" style="margin-top:0.08in;font-size:9pt;">
+        Pattern designed by DIY1T AI Pattern Maker. Sized for Brittany Spaniel 40–50 lb. Always fit-test on your specific dog before final assembly.
       </div>
     </div>
   </div>
-
-  <h2 style="margin-top:14px;">Washing &amp; Care</h2>
-  <div class="col2">
-    <div class="info-box">
-      <h3>420D Oxford Nylon</h3>
-      <ul style="font-size:11px;margin-top:4px;padding-left:14px;">
-        <li>Machine wash — cold, gentle cycle</li>
-        <li>Mild detergent — no bleach</li>
-        <li>Air dry only — no tumble dryer</li>
-        <li>Remove hardware if possible before washing</li>
-      </ul>
-    </div>
-    <div class="info-box">
-      <h3>Cotton Canvas</h3>
-      <ul style="font-size:11px;margin-top:4px;padding-left:14px;">
-        <li>Machine wash — warm, gentle cycle</li>
-        <li>Mild detergent — no bleach</li>
-        <li>Tumble dry low OR air dry</li>
-        <li>May shrink up to 3% — prewash before sewing</li>
-      </ul>
-    </div>
-  </div>
-
-  <h2 style="margin-top:14px;">Troubleshooting</h2>
-  <table class="trouble">
-    <tr><th>Problem</th><th>Likely Cause</th><th>Fix</th></tr>
-    <tr>
-      <td>Harness slips forward</td>
-      <td>Belly strap too loose or shoulder straps too long</td>
-      <td>Shorten shoulder straps 1" at a time. Tighten belly tri-glide.</td>
-    </tr>
-    <tr>
-      <td>Dog can back out</td>
-      <td>Neck opening too large; belly strap too long</td>
-      <td>Reduce Piece C (neck strap) by 2". Add a secondary belly buckle.</td>
-    </tr>
-    <tr>
-      <td>Chafing under arms</td>
-      <td>Belly strap placed too far forward (hitting axilla)</td>
-      <td>Move belly strap attachment point 1" toward the rear on Panel A.</td>
-    </tr>
-    <tr>
-      <td>Needle breaks on D-ring tab</td>
-      <td>Too many layers; wrong needle size</td>
-      <td>Use size 100/16 or 110/18 denim needle. Walk manually over thick spots.</td>
-    </tr>
-    <tr>
-      <td>Shoulder straps twist</td>
-      <td>Not enough topstitching; layers not basted</td>
-      <td>Add a second row of topstitching at ¼" from edge along full strap length.</td>
-    </tr>
-    <tr>
-      <td>Buckle won't release</td>
-      <td>Webbing too wide for buckle slot</td>
-      <td>Confirm webbing width matches buckle (1½" webbing into 1½" buckle).</td>
-    </tr>
-  </table>
-
-  <div style="margin-top:14px;padding-top:10px;border-top:1px solid var(--border);font-size:10px;color:#aaa;text-align:center;">
-    <p>Pattern generated by <strong>DIY1T.com</strong> · AI-Assisted Dog Pattern Maker · Personal use only · Not for resale</p>
-    <p style="margin-top:4px;">Always verify measurements against your individual dog. Animal safety depends on correct construction. When in doubt, have a professional sewer review your work before use.</p>
-  </div>
-
-  <div class="page-footer">
-    <span>DIY1T · Dog Vest Harness Pattern</span>
-    <span>Brittany Spaniel (45 lb) · Page 7 of 7</span>
+  <div style="text-align:center;margin-top:0.15in;font-size:8.5pt;color:#8b6914;border-top:1px solid #c8a96e;padding-top:8px;">
+    DIY1T · Pattern #HRN-BRS-45 · Step-In Vest Harness · Brittany Spaniel 40–50 lb · Page 8 of 8 · Personal use only. Not for resale.
   </div>
 </div>
 

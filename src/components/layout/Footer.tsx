@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Hammer } from "lucide-react";
+import Image from "next/image";
 import { Container } from "@/components/ui/Container";
 
 const COLUMNS = [
@@ -68,9 +68,13 @@ export function Footer() {
         <div className="grid grid-cols-2 gap-10 sm:grid-cols-4">
           <div className="col-span-2 sm:col-span-1">
             <Link href="/" className="flex items-center gap-2.5">
-              <span className="flex h-9 w-9 items-center justify-center rounded-xl brand-gradient-bg">
-                <Hammer className="h-4.5 w-4.5 text-white" strokeWidth={2.5} />
-              </span>
+              <Image
+                src="/images/logo diy1t.png"
+                alt="DIY1T"
+                width={40}
+                height={40}
+                className="h-10 w-10 object-contain"
+              />
               <span className="text-lg font-extrabold tracking-tight text-slate-900">
                 DIY1T
               </span>

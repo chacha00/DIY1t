@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import {
   Camera, Link2, ScanLine, PawPrint, BookOpen,
   ChevronRight, Sparkles, Crown, Eye, ArrowRight,
@@ -160,9 +161,9 @@ export default async function DashboardPage() {
       .returns<PetRow[]>(),
     supabase
       .from("projects")
-      .select("id, status")
+      .select("id, status, ai_generation_meta")
       .eq("user_id", user!.id)
-      .returns<{ id: string; status: string }[]>(),
+      .returns<{ id: string; status: string; ai_generation_meta: Record<string, unknown> | null }[]>(),
   ]);
 
   const plan = subscription?.plan ?? "free";
@@ -183,9 +184,28 @@ export default async function DashboardPage() {
 
   // DIY Vision stats
   const completed = (allProjects ?? []).filter((p) => p.status === "complete").length;
+  const failed = (allProjects ?? []).filter((p) => p.status === "failed").length;
   const total = allProjects?.length ?? 0;
+  const successRate = total > 0 ? Math.round(((total - failed) / total) * 100) : null;
+
+  const timings = (allProjects ?? [])
+    .map((p) => p.ai_generation_meta?.generation_seconds)
+    .filter((s): s is number => typeof s === "number" && s > 0);
+  const avgSeconds = timings.length > 0
+    ? Math.round(timings.reduce((a, b) => a + b, 0) / timings.length)
+    : null;
 
   const hasMaterials = false; // TODO: check craft_inventory table when ready
+
+  // Hours saved: estimate 45 min avg shopping/shipping time saved per project
+  const hoursSaved = total > 0 ? Math.round((total * 45) / 60) : 0;
+
+  // Favourite category: most common build_type among completed projects
+  const buildTypeCounts: Record<string, number> = {};
+  for (const p of recentProjects ?? []) {
+    if (p.build_type) buildTypeCounts[p.build_type] = (buildTypeCounts[p.build_type] ?? 0) + 1;
+  }
+  const favoriteCategory = Object.entries(buildTypeCounts).sort((a, b) => b[1] - a[1])[0]?.[0] ?? null;
 
   return (
     <div className="space-y-7">
@@ -207,19 +227,37 @@ export default async function DashboardPage() {
       </div>
 
       {/* ── Stats strip ── */}
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
         {/* Lifetime savings */}
-        <div className="rounded-[18px] bg-gradient-to-br from-ds-emerald-500 to-ds-emerald-700 p-5 text-white shadow-[0_4px_16px_rgba(16,185,129,0.25)]">
-          <p className="text-[10px] font-bold uppercase tracking-widest text-white/60">Lifetime Savings</p>
+        <div className="col-span-2 sm:col-span-1 rounded-[18px] bg-gradient-to-br from-ds-emerald-500 to-ds-emerald-700 p-5 text-white shadow-[0_4px_16px_rgba(16,185,129,0.25)]">
+          <p className="text-[10px] font-bold uppercase tracking-widest text-white/60">Money Saved</p>
           <p className="mt-2 text-3xl font-extrabold leading-none">{moneySaved}</p>
           <p className="mt-1 text-[10px] text-white/50">vs. buying retail</p>
         </div>
 
         {/* Projects */}
         <div className="rounded-[18px] border border-slate-100 bg-white p-5 shadow-soft">
-          <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Projects Created</p>
+          <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Projects</p>
           <p className="mt-2 text-3xl font-extrabold leading-none text-slate-900">{totalProjects}</p>
           <p className="mt-1 text-[10px] text-slate-400">DIY plans built</p>
+        </div>
+
+        {/* Hours Saved */}
+        <div className="rounded-[18px] border border-slate-100 bg-white p-5 shadow-soft">
+          <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Hours Saved</p>
+          <p className="mt-2 text-3xl font-extrabold leading-none text-slate-900">{hoursSaved > 0 ? hoursSaved : "—"}</p>
+          <p className="mt-1 text-[10px] text-slate-400">shopping & research</p>
+        </div>
+
+        {/* Favourite Category */}
+        <div className="rounded-[18px] border border-slate-100 bg-white p-5 shadow-soft">
+          <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">Fav Category</p>
+          <p className="mt-2 text-xl font-extrabold leading-none text-slate-900 truncate">
+            {favoriteCategory
+              ? favoriteCategory.charAt(0).toUpperCase() + favoriteCategory.slice(1)
+              : "—"}
+          </p>
+          <p className="mt-1 text-[10px] text-slate-400">most built type</p>
         </div>
 
         {/* Pets */}
@@ -234,7 +272,7 @@ export default async function DashboardPage() {
         {/* DIY Vision stats */}
         <div className="rounded-[18px] border border-slate-100 bg-white p-5 shadow-soft space-y-2">
           <div className="flex items-center gap-1.5 mb-1">
-            <Eye className="h-3.5 w-3.5 text-brand-blue-500" />
+            <Image src="/images/diy vision logo.png" alt="DIY Vision™" width={18} height={18} className="h-4.5 w-4.5 object-contain" />
             <p className="text-[10px] font-bold uppercase tracking-widest text-slate-400">DIY Vision™</p>
           </div>
           <div className="flex items-center gap-2 text-xs text-slate-600">
@@ -245,14 +283,18 @@ export default async function DashboardPage() {
             <CheckCircle2 className="h-3.5 w-3.5 text-ds-emerald-500 shrink-0" />
             <span><strong className="text-slate-800">{completed}/{total}</strong> completed</span>
           </div>
-          <div className="flex items-center gap-2 text-xs text-slate-600">
-            <Zap className="h-3.5 w-3.5 text-ds-amber-500 shrink-0" />
-            <span>Avg analysis <strong className="text-slate-800">42s</strong></span>
-          </div>
-          <div className="flex items-center gap-2 text-xs text-slate-600">
-            <Clock className="h-3.5 w-3.5 text-brand-blue-400 shrink-0" />
-            <span>Patterns generated <strong className="text-slate-800">98%</strong></span>
-          </div>
+          {avgSeconds !== null && (
+            <div className="flex items-center gap-2 text-xs text-slate-600">
+              <Zap className="h-3.5 w-3.5 text-ds-amber-500 shrink-0" />
+              <span>Avg analysis <strong className="text-slate-800">{avgSeconds}s</strong></span>
+            </div>
+          )}
+          {successRate !== null && (
+            <div className="flex items-center gap-2 text-xs text-slate-600">
+              <Clock className="h-3.5 w-3.5 text-brand-blue-400 shrink-0" />
+              <span>Success rate <strong className="text-slate-800">{successRate}%</strong></span>
+            </div>
+          )}
         </div>
       </div>
 
@@ -395,7 +437,7 @@ export default async function DashboardPage() {
             <div className="bg-gradient-to-br from-brand-blue-600 via-brand-blue-700 to-ds-emerald-700 px-5 pt-5 pb-4">
               <div className="flex items-center gap-2 mb-3">
                 <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-white/20">
-                  <Eye className="h-4 w-4 text-white" />
+                  <Image src="/images/diy vision logo.png" alt="DIY Vision™" width={16} height={16} className="h-4 w-4 object-contain brightness-0 invert" />
                 </span>
                 <span className="text-xs font-bold uppercase tracking-widest text-white/80">DIY Vision™ Recommends</span>
               </div>

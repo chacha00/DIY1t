@@ -2,13 +2,15 @@ import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { HeroV2 } from "@/components/landing/HeroV2";
 import { TrustedBy } from "@/components/landing/TrustedBy";
+import { DiyVisionOutput } from "@/components/landing/DiyVisionOutput";
 import { SavingsShowcase } from "@/components/landing/SavingsShowcase";
 import { WhyDiy1tV2 } from "@/components/landing/WhyDiy1tV2";
+import { SeeItBuilt } from "@/components/landing/SeeItBuilt";
 import { DiyVisionSection } from "@/components/landing/DiyVisionSection";
+import { CostCalculator } from "@/components/landing/CostCalculator";
 import { SocialProof } from "@/components/landing/SocialProof";
 import { PricingTeaser } from "@/components/landing/PricingTeaser";
 import { DemoSection } from "@/components/landing/DemoSection";
-import { SeeItBuilt } from "@/components/landing/SeeItBuilt";
 import { FinalCtaV2 } from "@/components/landing/FinalCtaV2";
 
 export default function Home() {
@@ -18,11 +20,13 @@ export default function Home() {
       <main className="flex-1">
         <HeroV2 />
         <TrustedBy />
+        <DiyVisionOutput />
         <DemoSection />
         <SavingsShowcase />
         <WhyDiy1tV2 />
         <SeeItBuilt />
         <DiyVisionSection />
+        <CostCalculator />
         <SocialProof />
         <PricingTeaser />
 

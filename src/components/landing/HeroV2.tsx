@@ -32,7 +32,7 @@ export function HeroV2() {
     let count = 0;
     intervalRef.current = setInterval(() => {
       count += 3;
-      if (count >= 79) { setSavingsCount(79); clearInterval(intervalRef.current!); return; }
+      if (count >= 76) { setSavingsCount(76); clearInterval(intervalRef.current!); return; }
       setSavingsCount(count);
     }, 18);
     return () => clearInterval(intervalRef.current!);
@@ -147,7 +147,7 @@ export function HeroV2() {
                 <div className="grid grid-cols-3 text-center">
                   <div>
                     <p className="text-xs font-medium text-white/70">Retail</p>
-                    <p className="mt-1 text-xl font-extrabold line-through opacity-70">$65</p>
+                    <p className="mt-1 text-xl font-extrabold line-through opacity-70">$58</p>
                   </div>
                   <div className="border-x border-white/20">
                     <p className="text-xs font-medium text-white/70">DIY Cost</p>

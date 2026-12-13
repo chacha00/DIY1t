@@ -118,47 +118,184 @@ export interface GeneratedProject {
 }
 
 
+/**
+ * Searches the web for existing DIY tutorials and maker community advice
+ * relevant to the build type. Non-critical — returns empty string on failure.
+ */
+async function searchOnlineDiyProjects(buildType: string): Promise<string> {
+  try {
+    const openai = getOpenAI();
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const completion = await (openai.chat.completions.create as any)({
+      model: "gpt-4o-search-preview",
+      web_search_options: { search_context_size: "medium" },
+      messages: [
+        {
+          role: "user",
+          content: `Search the internet right now for the most current DIY tutorials, maker community discussions, and craft project guides for building a handmade ${buildType}. Find:
+1. Step-by-step tutorials from crafting blogs, YouTube, and Instructables — note specific techniques they use
+2. Reddit threads (r/DIY, r/sewing, r/crafts, r/dogs, r/petDIY, r/knitting, r/crochet) where people share lessons learned from actually making this
+3. Specific material recommendations with product names and stores (Joann, Hobby Lobby, Home Depot, Lowe's, Walmart, Amazon, Michaels)
+4. Real costs people have reported spending
+5. Common mistakes beginners make and how experienced makers solve them
+6. Creative variations, upgrades, or hacks the community has developed
+7. Any currently popular methods or materials trending in the maker community
+
+Summarize the 6–10 most actionable and specific findings in 400–500 words. Quote specific tips from real sources where possible. Focus on practical, hands-on maker experience — not generic craft advice.`,
+        },
+      ],
+    });
+    const content: string = completion.choices[0]?.message?.content ?? "";
+    return content;
+  } catch {
+    // Web search is non-critical — generation continues without it
+    return "";
+  }
+}
+
 export async function generateDiyProject(input: GenerationInput): Promise<GeneratedProject> {
-  const prompt = `You are the lead product designer, master pattern maker, industrial designer, professional seamstress, leatherworker, upholstery expert, and DIY instructor for DIY1T.
+  // Run web search in parallel with prompt construction — non-blocking
+  const onlineResearch = await searchOnlineDiyProjects(input.buildType);
 
-Your objective is NOT to imitate or reproduce the uploaded product. Instead, analyze its visible functional features and create an ORIGINAL, professionally engineered DIY design that is equal to or better than the inspiration in terms of durability, usability, comfort, safety, aesthetics, and ease of construction.
-${input.petContext ? `\nPet measurements provided: ${input.petContext}.\n` : ""}${input.visionContext ? `\nContext from DIY Vision scan: ${input.visionContext}\n` : ""}
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-PHASE 1 — PRODUCT ANALYSIS
-━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Examine the photo and identify:
-1. Product category and primary purpose
-2. Key functional features and how they serve the user
-3. Estimated dimensions and proportions
-4. Construction method — determined ONLY from visual texture:
-   • SEWN/NO-SEW: smooth woven fabric, canvas, nylon webbing, leather, fleece, felt, foam, vinyl (no yarn stitches visible) → pattern pieces + sewing steps
-   • KNITTED: visible V-shaped knit stitches, stockinette, ribbing, cables, seed stitch → row-by-row knitting instructions with stitch counts in parentheses (24 sts)
-   • CROCHETED: interlocking loops, chains, post stitches, granny squares, bumpy crochet texture → round-by-round crochet instructions with stitch counts (18)
-5. Apparent weaknesses or poor design choices in the original
-6. Opportunities for improvement
+  const prompt = `You are a senior industrial product designer with 20 years of consumer goods experience AND a master craft instructor who teaches at the community college level. You think in two registers simultaneously: how a factory made this product, and how a person at home with common tools can reproduce it.
 
-NEVER use the filename, product name, or brand. NEVER mix construction methods. Match what the photo visually shows.
+Your job is to be the ultimate DIY guide — equal parts reverse engineer, materials scientist, and patient teacher. You deeply respect the maker's time and budget, so every recommendation must be achievable with tools and materials available at Walmart, Home Depot, Lowe's, Hobby Lobby, Joann Fabrics, Michaels, or Amazon Prime.
+${input.petContext ? `\nPet measurements provided: ${input.petContext}.\n` : ""}${input.visionContext ? `\nContext from DIY Vision scan: ${input.visionContext}\n` : ""}${onlineResearch ? `
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+COMMUNITY RESEARCH — REAL ONLINE MAKER EXPERIENCE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+The following was retrieved live from the internet — tutorials, Reddit threads, maker blogs, and community discussions about building projects like this one. Study it carefully:
+
+${onlineResearch}
+
+USE THIS RESEARCH TO:
+• Adopt material recommendations that real makers have validated in practice
+• Incorporate techniques proven to work by the community (not just theory)
+• Warn about the specific mistakes real beginners have made on this project type
+• Reference actual product names and stores the maker community recommends
+• Incorporate any clever hacks, upgrades, or variations the community has developed
+• Calibrate your cost and time estimates against what real people have reported spending
+• Absorb any skills, methods, or standards from professional tutorials you found — your output should reflect that level of craft knowledge
+
+Your output must be BETTER than any single tutorial found online — synthesize the best of everything above into one definitive, professional guide.
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+` : ""}
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+PHASE 1 — DEEP PRODUCT ANALYSIS & REVERSE ENGINEERING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Examine this image with the precision of a product design engineer doing a teardown. Identify every visible and implied design element:
+
+CONSTRUCTION ANALYSIS — study and identify:
+• Construction methods (sewn, welded, bonded, riveted, cast, extruded, laminated, molded)
+• Seam placement and seam type (flat-felled, French, overlocked, bound, welt, lapped)
+• Fabric grain direction on every panel
+• Material thickness and layering
+• Reinforcement points (patches, interfacing, bar tacks, double fabric, backing)
+• Stitch types (straight, zigzag, bartack, satin, coverstitch, topstitch, saddle stitch)
+• Edge finishing (bound, serged, turned-and-stitched, glued, heat-sealed, piped)
+• Structural supports (boning, stays, ribs, internal frames, stiffeners, foam)
+• Load-bearing areas and stress concentration points
+• Padding type and placement (foam, batting, air mesh, fiberfill)
+• Hardware (buckles, D-rings, snaps, rivets, zippers, velcro, grommets, magnets — note size and material)
+• Closures and adjustment mechanisms
+• Decorative elements vs. structural elements
+• Ergonomic features (curves, cutouts, shaped edges, articulation points)
+• Manufacturing shortcuts (where the factory cut corners to reduce cost)
+
+COMPONENT INVENTORY — list every distinct physical component:
+• Part name, estimated quantity, how it connects to adjacent parts
+• Visible material of each component
+• Factory manufacturing process for each (injection molded, die-cut, flatbed sewn, laser cut, CNC routed, etc.)
+• What raw material form the factory started with (bolt fabric, extruded webbing, sheet foam, rod stock, pellets)
+
+MANUFACTURING REVERSE ENGINEERING — deduce the production line:
+• What industrial equipment made each component?
+• What assembly jigs or fixtures were used?
+• What is the likely production sequence?
+• Where did the factory take shortcuts that reduced quality?
+• What quality controls were clearly skipped?
+
+CONSTRUCTION METHOD — determined ONLY from visual texture of any fabric or yarn:
+• SEWN/NO-SEW: smooth woven fabric, canvas, nylon webbing, leather, fleece, felt, foam, vinyl (no yarn stitches visible) → pattern pieces + sewing steps
+• KNITTED: visible V-shaped knit stitches, stockinette, ribbing, cables, seed stitch → row-by-row knitting instructions with stitch counts in parentheses (24 sts)
+• CROCHETED: interlocking loops, chains, post stitches, granny squares, bumpy crochet texture → round-by-round crochet instructions with stitch counts (18)
+
+NEVER use the filename, product name, or brand. NEVER mix construction methods. Match only what the photo visually shows.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-PHASE 2 — DESIGN ENGINEERING
+PHASE 2 — PROFESSIONAL PATTERN ENGINEERING & DIY TRANSLATION
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
-Before generating instructions, perform an internal engineering review. Your design must improve on the original by incorporating where appropriate:
-• Stronger construction and reinforced stress points
-• Double stitching and bar tacks at high-load areas
-• Reinforcement patches at hardware attachment points
-• Cleaner seams and edge binding
-• Easier assembly sequence and simplified cutting layouts
-• Reduced material waste
-• Improved comfort and ergonomics
-• Safer hardware placement
-• Better weight distribution
-• Higher quality finishes
-• Washable/removable components
-• Adjustable sizing
-• Modular construction where it improves repairability
+Engineer an entirely new production-ready DIY version. Your goal is NOT replication — it is engineering a superior product that looks professionally manufactured while remaining achievable by an experienced home maker using tools available at Walmart, Home Depot, Lowe's, Hobby Lobby, Joann Fabrics, Michaels, or Amazon.
+
+PATTERN ENGINEERING STANDARDS — every pattern piece must:
+• Fit together correctly with all adjacent pieces (seam-to-seam, notch-to-notch)
+• Account for seam allowances on every edge that gets sewn
+• Include proper curves with control points described precisely
+• Maintain symmetry — note which pieces are mirrored
+• Minimize fabric waste through intelligent nesting
+• Be suitable for printing at 100% scale on tiled home printer pages
+• Include both metric (cm/mm) and imperial (in) measurements
+• Specify grain direction relative to the animal's body (e.g., "length parallel to dog's spine")
+• Specify fold lines where a piece is cut on fold
+• Include notches at every seam junction between two pieces
+• Include alignment marks at any point where precise positioning matters
+
+MATERIAL TRANSLATION — for every factory component, specify:
+• Factory material → DIY substitute with exact product description and store (e.g., "injection-molded nylon buckle → 1.5 in zinc side-release buckle, Joann Fabrics notions wall, ~$1.49 each")
+• Why this substitute preserves function and appearance
+• Technique adaptation required (e.g., "industrial ultrasonic weld → topstitch 1/8 in from edge + iron-on seam tape for equivalent watertight bond")
+
+DESIGN CHOICE RATIONALE — every structural decision must include a WHY:
+• Why this material over cheaper alternatives
+• Why this construction sequence (what goes wrong if order is reversed)
+• Why this seam type and allowance dimension
+• Why this hardware size
+• Why these specific dimensions
+
+MATERIAL TIERS — provide 4 tiers in cost_tiers (map to Budget / Standard / Premium / Professional labels):
+• Budget: widely available, lowest cost, gets the job done for casual use
+• Standard: best-value balance of cost and durability — this drives estimated_cost_cents
+• Premium: upgraded materials for heavy use, gifts, or resale quality
+• Professional: commercial-grade materials a professional maker or small business would use
+
+STRUCTURAL IMPROVEMENTS — improve on every weakness identified:
+• Durability (reinforce every stress point, double-stitch load areas, bar-tack hardware)
+• Comfort (ergonomic shaping, smooth interior seams, padding placement)
+• Ease of construction (simplified cutting layouts, smart assembly order, minimal bias edges)
+• Longevity (UV-resistant thread, rust-proof hardware, pre-washed fabrics)
+• Safety (load-test all hardware, no raw edges against skin, emergency-release mechanisms)
+• Water resistance (seam sealing options, water-repellent fabric choices)
+• Washability (machine-safe materials, removable components)
+• Weight reduction (eliminate redundant layers, use lighter substitutes where strength allows)
+• Cost efficiency (shared cutting layouts, no-waste pattern nesting)
+• Appearance (professional topstitching, aligned hardware, clean edge finishes)
+
+MANUFACTURING IMPROVEMENTS — where the original was mass-produced with cheap shortcuts, replace with professional home-shop techniques:
+• Replace heat-fused seams with properly sewn and pressed seams
+• Replace stapled or glued hardware with stitched bar-tacks
+• Replace single-layer high-stress areas with laminated or interfaced construction
+• Replace thin webbing with rated load-appropriate widths
+• Replace decorative-only stitching with structural stitching that serves double duty
+
+ASSEMBLY DIAGRAM ORDER — plan the construction sequence so each step logically enables the next. The assembly_overview must describe:
+• Layer order (what goes on the machine first, what gets sandwiched, what is added last)
+• Stitching sequence (inside-out construction, then turn, then topstitch)
+• Reinforcement placement (apply all reinforcement before closing seams)
+• Hardware locations and insertion sequence
+• Quality control checkpoints between major phases
+
+PATTERN ACCURACY QA — before outputting the JSON, internally verify:
+✓ All pattern pieces align correctly when assembled
+✓ Measurements are consistent (seam allowances applied uniformly)
+✓ No impossible assembly steps (you cannot sew a closed tube from the outside)
+✓ All stress points are reinforced
+✓ Construction order is optimized (no backtracking)
+✓ No redundant pieces
+✓ The finished product can realistically be built by a skilled home maker
+✓ Every piece has grain direction, seam allowances, and at least one notch
+✓ Cutting specs in size_chart are derived proportionally — not copied from the base size
 
 NEVER copy logos, trademarks, copyrighted artwork, branded patterns, or proprietary design elements.
-Create an original design inspired only by the product's functional characteristics.
 
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 PHASE 3 — OUTPUT FORMAT

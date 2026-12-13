@@ -28,7 +28,7 @@ const EXAMPLES = [
   },
   {
     label: "Dog Bed",
-    product: "Luxury orthopedic dog bed · $95 retail",
+    product: "Luxury orthopedic dog bed · $72 retail",
     result: "Memory Foam Bolster Dog Bed",
     photoSrc: "/images/bed.jpg",
     photoAlt: "Dog resting in a bolster bed",
@@ -38,9 +38,9 @@ const EXAMPLES = [
     patternTextColor: "text-brand-orange-600",
     materials: ["Canvas fabric 1.5 yds", "Memory foam 3\" (24\"×36\")", "Polyfill bolster batting", "Heavy-duty zipper 36\""],
     time: "3 hrs",
-    cost: "$28",
-    retail: "$95",
-    savings: "71%",
+    cost: "$19",
+    retail: "$72",
+    savings: "74%",
     pieces: [
       { label: "BED BASE", sub: "Cut 1", dim: "28\" × 40\"", x: 5, y: 5, w: 120, h: 55 },
       { label: "BOLSTER", sub: "Cut 4", dim: "8\" × 28\"", x: 138, y: 5, w: 77, h: 30 },

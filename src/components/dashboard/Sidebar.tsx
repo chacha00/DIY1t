@@ -3,9 +3,10 @@
 import type React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import Image from "next/image";
 import {
   LayoutDashboard, FolderKanban, Heart, PawPrint, CreditCard,
-  Settings, Hammer, Sparkles, Layers, TrendingUp, NotebookPen,
+  Settings, Sparkles, Layers, TrendingUp, NotebookPen,
   Package, ScanEye, Plus, Crown, ArrowRight,
 } from "lucide-react";
 import { cn } from "@/lib/cn";
@@ -89,9 +90,13 @@ export function Sidebar({ plan, creditsLeft, usedThisMonth, monthlyLimit, totalP
 
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2.5 px-2 shrink-0">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl brand-gradient-bg shadow-soft">
-            <Hammer className="h-4.5 w-4.5 text-white" strokeWidth={2.5} />
-          </span>
+          <Image
+            src="/images/logo diy1t.png"
+            alt="DIY1T"
+            width={36}
+            height={36}
+            className="h-9 w-9 object-contain"
+          />
           <span className="text-lg font-extrabold tracking-tight text-slate-900">
             DIY1T<span className="text-brand-orange-500">.</span>
           </span>

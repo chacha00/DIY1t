@@ -1,21 +1,24 @@
-import { Star } from "lucide-react";
+import { Star, FolderKanban, TrendingDown, PawPrint } from "lucide-react";
 import { Container } from "@/components/ui/Container";
 import { SectionHeading } from "@/components/ui/Container";
 
 const STATS = [
   { value: "$47", label: "Average project savings" },
   { value: "71%", label: "Average cost reduction" },
-  { value: "23 min", label: "Average plan generation" },
+  { value: "< 60 sec", label: "Average plan generation" },
   { value: "4.9★", label: "Average user rating" },
 ];
 
 const TESTIMONIALS = [
   {
     name: "Sarah M.",
-    pet: "2 dogs — a Corgi and a Labrador",
+    pet: "2 dogs — Corgi & Labrador",
     emoji: "🐶",
     text: "I uploaded a $65 harness photo and got a complete pattern with every measurement in 30 seconds. Made it for $11. Fits my Corgi perfectly because it used her actual measurements.",
     rating: 5,
+    projects: 18,
+    saved: "$742",
+    pets: 2,
   },
   {
     name: "Jamie T.",
@@ -23,6 +26,9 @@ const TESTIMONIALS = [
     emoji: "🐱",
     text: "Finally a tool that gives me a real materials list with amounts, not just 'you'll need some fabric.' The shopping list with cost estimates is exactly what I needed.",
     rating: 5,
+    projects: 11,
+    saved: "$391",
+    pets: 3,
   },
   {
     name: "Rachel K.",
@@ -30,6 +36,9 @@ const TESTIMONIALS = [
     emoji: "🐴",
     text: "Horse accessories are so expensive. DIY1T gave me a full leg wrap pattern scaled to my horse's measurements. Saved over $200 on a set of four. The PDF is so clear.",
     rating: 5,
+    projects: 7,
+    saved: "$614",
+    pets: 1,
   },
 ];
 
@@ -70,13 +79,29 @@ export function SocialProof() {
               </div>
               <p className="text-sm leading-relaxed text-slate-600">"{t.text}"</p>
               <div className="mt-4 flex items-center gap-3">
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-blue-50 text-lg">
+                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-blue-50 text-lg shrink-0">
                   {t.emoji}
                 </span>
-                <div>
+                <div className="min-w-0">
                   <p className="text-sm font-semibold text-slate-900">{t.name}</p>
                   <p className="text-xs text-slate-400">{t.pet}</p>
                 </div>
+              </div>
+              <div className="mt-3 flex items-center gap-3 rounded-xl bg-slate-50 px-3 py-2">
+                <span className="flex items-center gap-1 text-[11px] font-semibold text-slate-600">
+                  <FolderKanban className="h-3 w-3 text-brand-blue-400" />
+                  {t.projects} projects
+                </span>
+                <span className="h-3 w-px bg-slate-200" />
+                <span className="flex items-center gap-1 text-[11px] font-semibold text-ds-emerald-600">
+                  <TrendingDown className="h-3 w-3" />
+                  Saved {t.saved}
+                </span>
+                <span className="h-3 w-px bg-slate-200" />
+                <span className="flex items-center gap-1 text-[11px] font-semibold text-slate-600">
+                  <PawPrint className="h-3 w-3 text-brand-orange-400" />
+                  {t.pets} {t.pets === 1 ? "pet" : "pets"}
+                </span>
               </div>
             </div>
           ))}

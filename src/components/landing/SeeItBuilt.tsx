@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
@@ -14,38 +15,32 @@ const EXAMPLES = [
     diyLabel: "Fleece + nylon webbing",
     difficulty: "Beginner",
     buildTime: "2 hrs",
-    retailBg: "from-slate-100 to-slate-200",
-    retailAccent: "#64748b",
-    diyBg: "from-ds-emerald-50 to-ds-emerald-100",
-    diyAccent: "#10b981",
+    retailImage: "/images/harness.jpg",
+    diyImage: "/images/harness2.jpg",
   },
   {
     name: "Pet Bed",
     emoji: "🛏️",
-    retailPrice: 95,
-    diyPrice: 22,
+    retailPrice: 72,
+    diyPrice: 19,
     retailLabel: "FurHaven Calming Donut Bed",
     diyLabel: "Sherpa fleece + memory foam",
     difficulty: "Beginner",
     buildTime: "3 hrs",
-    retailBg: "from-slate-100 to-slate-200",
-    retailAccent: "#64748b",
-    diyBg: "from-ds-emerald-50 to-ds-emerald-100",
-    diyAccent: "#10b981",
+    retailImage: "/images/bed.jpg",
+    diyImage: "/images/bed2.jpg",
   },
   {
-    name: "Cat Sweater",
-    emoji: "🐈",
+    name: "Dog Sweater",
+    emoji: "🐶",
     retailPrice: 42,
     diyPrice: 9,
-    retailLabel: "Frisco Knit Turtleneck",
-    diyLabel: "Acrylic yarn, size 6 needles",
-    difficulty: "Intermediate",
-    buildTime: "4 hrs",
-    retailBg: "from-slate-100 to-slate-200",
-    retailAccent: "#64748b",
-    diyBg: "from-ds-emerald-50 to-ds-emerald-100",
-    diyAccent: "#10b981",
+    retailLabel: "Frisco Knit Pet Hoodie",
+    diyLabel: "Cotton jersey + iron-on patch",
+    difficulty: "Beginner",
+    buildTime: "2 hrs",
+    retailImage: "/images/sweater.jpg",
+    diyImage: "/images/sweater2.jpg",
   },
   {
     name: "Leash & Collar",
@@ -56,10 +51,8 @@ const EXAMPLES = [
     diyLabel: "Nylon webbing + brass hardware",
     difficulty: "Beginner",
     buildTime: "1 hr",
-    retailBg: "from-slate-100 to-slate-200",
-    retailAccent: "#64748b",
-    diyBg: "from-ds-emerald-50 to-ds-emerald-100",
-    diyAccent: "#10b981",
+    retailImage: null,
+    diyImage: null,
   },
 ];
 
@@ -75,24 +68,58 @@ function ProductCard({
     <div className="group rounded-[24px] border border-slate-100 bg-white shadow-soft overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-soft-lg">
       {/* Photos side by side */}
       <div className="grid grid-cols-2">
-        {/* Retail photo */}
-        <div className={`relative flex flex-col items-center justify-center bg-gradient-to-br ${example.retailBg} px-4 py-8 min-h-[160px]`}>
-          <div className="absolute top-2 left-2">
-            <span className="rounded-full bg-slate-700/80 px-2 py-0.5 text-[10px] font-bold text-white">RETAIL</span>
+        {/* Retail side */}
+        <div className="relative min-h-[180px] overflow-hidden bg-slate-200">
+          {example.retailImage ? (
+            <>
+              <Image
+                src={example.retailImage}
+                alt={`${example.name} retail`}
+                fill
+                className="object-cover grayscale"
+                sizes="(max-width: 640px) 50vw, 200px"
+              />
+              <div className="absolute inset-0 bg-slate-900/20" />
+            </>
+          ) : (
+            <div className="flex h-full flex-col items-center justify-center bg-gradient-to-br from-slate-100 to-slate-200 px-4 py-8">
+              <span className="text-5xl grayscale">{example.emoji}</span>
+            </div>
+          )}
+          <div className="absolute top-2 left-2 z-10">
+            <span className="rounded-full bg-slate-900/70 backdrop-blur-sm px-2 py-0.5 text-[10px] font-bold text-white">RETAIL</span>
           </div>
-          <span className="text-5xl grayscale">{example.emoji}</span>
-          <p className="mt-2 text-center text-[10px] text-slate-500 leading-tight px-1">{example.retailLabel}</p>
-          <p className="mt-1.5 text-lg font-extrabold text-slate-700">${example.retailPrice}</p>
+          <div className="absolute bottom-0 left-0 right-0 z-10 bg-gradient-to-t from-slate-900/80 to-transparent px-3 py-2">
+            <p className="text-[10px] text-white/80 leading-tight">{example.retailLabel}</p>
+            <p className="text-base font-extrabold text-white">${example.retailPrice}</p>
+          </div>
         </div>
 
-        {/* DIY photo */}
-        <div className={`relative flex flex-col items-center justify-center bg-gradient-to-br ${example.diyBg} px-4 py-8 min-h-[160px]`}>
-          <div className="absolute top-2 right-2">
+        {/* DIY side */}
+        <div className="relative min-h-[180px] overflow-hidden bg-ds-emerald-100">
+          {example.diyImage ? (
+            <>
+              <Image
+                src={example.diyImage}
+                alt={`${example.name} DIY`}
+                fill
+                className="object-cover"
+                sizes="(max-width: 640px) 50vw, 200px"
+              />
+              <div className="absolute inset-0 bg-ds-emerald-900/10" />
+            </>
+          ) : (
+            <div className="flex h-full flex-col items-center justify-center bg-gradient-to-br from-ds-emerald-50 to-ds-emerald-100 px-4 py-8">
+              <span className="text-5xl">{example.emoji}</span>
+            </div>
+          )}
+          <div className="absolute top-2 right-2 z-10">
             <span className="rounded-full bg-ds-emerald-600 px-2 py-0.5 text-[10px] font-bold text-white">DIY</span>
           </div>
-          <span className="text-5xl">{example.emoji}</span>
-          <p className="mt-2 text-center text-[10px] text-ds-emerald-700 leading-tight px-1">{example.diyLabel}</p>
-          <p className="mt-1.5 text-lg font-extrabold text-ds-emerald-700">${example.diyPrice}</p>
+          <div className="absolute bottom-0 left-0 right-0 z-10 bg-gradient-to-t from-ds-emerald-900/80 to-transparent px-3 py-2">
+            <p className="text-[10px] text-white/80 leading-tight">{example.diyLabel}</p>
+            <p className="text-base font-extrabold text-ds-emerald-200">${example.diyPrice}</p>
+          </div>
         </div>
       </div>
 

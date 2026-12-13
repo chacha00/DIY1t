@@ -29,6 +29,7 @@ const PLANS = [
     name: "DIY+",
     price: "$9.99",
     period: "/ month",
+    annualNote: "or $99 / year",
     description: "For active makers",
     valueLine: "Unlimited projects for less than a coffee",
     features: [
@@ -51,6 +52,7 @@ const PLANS = [
     name: "Maker Pro",
     price: "$24.99",
     period: "/ month",
+    annualNote: "or $249 / year",
     description: "For sellers & professionals",
     features: [
       "Everything in DIY+",
@@ -104,9 +106,14 @@ export function PricingTeaser() {
                 <p className="text-xs text-slate-400">{plan.description}</p>
               </div>
 
-              <div className="mt-3 flex items-baseline gap-1">
-                <span className="text-4xl font-extrabold text-slate-900">{plan.price}</span>
-                <span className="text-sm text-slate-400">{plan.period}</span>
+              <div className="mt-3">
+                <div className="flex items-baseline gap-1">
+                  <span className="text-4xl font-extrabold text-slate-900">{plan.price}</span>
+                  <span className="text-sm text-slate-400">{plan.period}</span>
+                </div>
+                {"annualNote" in plan && plan.annualNote && (
+                  <p className="mt-1 text-xs font-semibold text-ds-emerald-600">{plan.annualNote}</p>
+                )}
               </div>
 
               {plan.highlight && (
