@@ -99,6 +99,7 @@ export async function POST(request: Request) {
   }
 
   // --- AI generation ---
+  const generationStart = Date.now();
   let generated;
   try {
     generated = await generateDiyProject({
@@ -178,6 +179,7 @@ export async function POST(request: Request) {
     tags: generated.tags,
     ai_model: "gpt-4o",
     ai_generation_meta: {
+      generation_seconds: Math.round((Date.now() - generationStart) / 1000),
       construction_notes: generated.construction_notes ?? null,
       design_improvements: generated.design_improvements ?? [],
       cost_tiers: generated.cost_tiers ?? [],
@@ -230,5 +232,27 @@ export async function POST(request: Request) {
     }
   }
 
-  return NextResponse.json({ projectId: project.id });
+  return NextResponse.json({
+    projectId: project.id,
+    projectData: {
+      title: generated.title,
+      difficulty: generated.difficulty,
+      estimated_cost_cents: generated.estimated_cost_cents,
+      estimated_time_minutes: generated.estimated_time_minutes,
+      retail_price_cents: generated.retail_price_cents,
+      money_saved_cents: generated.money_saved_cents,
+      assembly_overview: generated.assembly_overview ?? null,
+      construction_notes: generated.construction_notes ?? null,
+      diy_score: generated.diy_score ?? null,
+      tags: generated.tags ?? [],
+      materials: generated.materials ?? [],
+      tools: generated.tools ?? [],
+      steps: generated.steps ?? [],
+      safety_warnings: generated.safety_warnings ?? [],
+      pattern_pieces: generated.pattern_pieces ?? [],
+      measurements: generated.measurements ?? [],
+      beginner_tips: (generated as unknown as Record<string, unknown>).beginner_tips ?? [],
+      cost_tiers: generated.cost_tiers ?? [],
+    },
+  });
 }
