@@ -3,7 +3,9 @@ import { createClient } from "@/lib/supabase/server";
 import { createServiceRoleClient } from "@/lib/supabase/server";
 import OpenAI from "openai";
 
-const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+function getOpenAI() {
+  return new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
+}
 
 export async function POST(
   req: NextRequest,
@@ -31,7 +33,7 @@ Look at their photo and give specific, encouraging feedback in 2-3 sentences.
 
 Be specific to what you actually see in the photo. Keep it friendly and practical.`;
 
-  const response = await openai.chat.completions.create({
+  const response = await getOpenAI().chat.completions.create({
     model: "gpt-4o",
     max_tokens: 200,
     messages: [
