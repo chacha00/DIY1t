@@ -839,13 +839,23 @@ export function HarnessStudio() {
 
             {/* CTA row */}
             <div className="grid gap-3 sm:grid-cols-2">
-              <Link
-                href="/sign-up"
+              <button
+                onClick={async () => {
+                  const res = await fetch("/api/harness/pdf", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(result),
+                  });
+                  const html = await res.text();
+                  const blob = new Blob([html], { type: "text/html" });
+                  const url = URL.createObjectURL(blob);
+                  window.open(url, "_blank");
+                }}
                 className="flex items-center justify-center gap-2 rounded-2xl bg-brand-blue-600 px-6 py-4 font-bold text-white shadow-sm transition-colors hover:bg-brand-blue-700"
               >
                 <Download className="h-4.5 w-4.5" /> Download PDF Pattern
                 <ChevronRight className="h-4 w-4" />
-              </Link>
+              </button>
               <button
                 onClick={reset}
                 className="flex items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white px-6 py-4 font-semibold text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-50"
@@ -855,10 +865,7 @@ export function HarnessStudio() {
             </div>
 
             <p className="text-center text-xs text-slate-400">
-              Free accounts get 2 pattern downloads/month. &nbsp;
-              <Link href="/pricing" className="font-semibold text-brand-blue-600 hover:underline">
-                Upgrade for unlimited →
-              </Link>
+              Opens a print-ready page — use your browser&apos;s Print → Save as PDF to save.
             </p>
           </div>
         )}
