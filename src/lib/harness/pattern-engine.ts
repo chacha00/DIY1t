@@ -104,32 +104,37 @@ export function calculatePattern(m: DogMeasurements): HarnessPattern {
   const zoneW = round2(hw + 0.25);   // webbing width + 1/4" clearance
   const zoneH = round2(hw + 0.5);    // channel height for webbing to pass through
 
+  // EzyDog chest plate strap layout (viewed from front, dog facing you):
+  //   TOP-LEFT corner  → Left front leg loop strap (crosses over to right shoulder)
+  //   TOP-RIGHT corner → Right front leg loop strap (crosses over to left shoulder)
+  //   CENTER           → D-ring for leash (front face)
+  //   BOTTOM CENTER    → Girth/belly strap (clips under belly)
   const strapZones: StrapZone[] = [
     {
-      label: 'L-LOOP\n(Left Front Leg)',
+      label: 'L-LOOP\n(Left Leg)',
       x: 0,
-      y: round2((plateFinH - zoneH) / 2 - 0.5),
+      y: 0,
       w: zoneW,
       h: zoneH,
     },
     {
-      label: 'R-LOOP\n(Right Front Leg)',
+      label: 'R-LOOP\n(Right Leg)',
       x: round2(plateFinW - zoneW),
-      y: round2((plateFinH - zoneH) / 2 - 0.5),
+      y: 0,
       w: zoneW,
       h: zoneH,
     },
     {
       label: 'D-RING\n(Leash)',
       x: round2((plateFinW - zoneW) / 2),
-      y: round2(plateFinH * 0.22),
+      y: round2(plateFinH * 0.38),
       w: zoneW,
       h: zoneH,
     },
     {
       label: 'GIRTH\n(Belly Strap)',
       x: round2((plateFinW - zoneW) / 2),
-      y: round2(plateFinH - zoneH - 0.25),
+      y: round2(plateFinH - zoneH),
       w: zoneW,
       h: zoneH,
     },
@@ -176,8 +181,11 @@ export function calculatePattern(m: DogMeasurements): HarnessPattern {
       width: hw,
       length: frontLegLoopL,
       note:
-        `Cut 2 from ${hw}" nylon webbing. Each passes through L-LOOP or R-LOOP zone on chest plate. ` +
-        `Loops around front leg from above shoulder, back under armpit, through triglide for size adjustment. ` +
+        `Cut 2 from ${hw}" nylon webbing. ` +
+        `LEFT strap: thread through TOP-LEFT zone on chest plate, go UP and cross over to RIGHT shoulder, ` +
+        `loop down and around right front leg, back up under armpit, thread through triglide adjuster. ` +
+        `RIGHT strap: mirror image — through TOP-RIGHT zone, cross to LEFT shoulder, loop around left front leg. ` +
+        `The two straps form an X cross at the top (key EzyDog design feature). ` +
         `Melt both ends with lighter to prevent fraying.`,
     },
     {

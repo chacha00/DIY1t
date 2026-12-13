@@ -81,6 +81,28 @@ function strapZone(zone: StrapZone, plateOxPx: number, plateOyPx: number, saPx: 
   `;
 }
 
+/**
+ * Crossing-strap diagram shown above the chest plate pattern.
+ * Illustrates how the two front-leg-loop straps cross at the top (EzyDog X pattern).
+ */
+function crossingStrapDiagram(cx: number, cy: number, plateW: number): string {
+  const hw = 30; // half-width of diagram
+  const ht = 40; // height of crossing area
+  return `
+    <g opacity="0.7">
+      <!-- Left strap (goes from top-left of chest plate, crosses right, loops around right shoulder) -->
+      <line x1="${cx - plateW / 2}" y1="${cy}" x2="${cx + hw}" y2="${cy - ht}"
+        stroke="#336699" stroke-width="5" stroke-linecap="round"/>
+      <!-- Right strap (goes from top-right of chest plate, crosses left, loops around left shoulder) -->
+      <line x1="${cx + plateW / 2}" y1="${cy}" x2="${cx - hw}" y2="${cy - ht}"
+        stroke="#336699" stroke-width="5" stroke-linecap="round"/>
+      <!-- X cross label -->
+      <text x="${cx}" y="${cy - ht - 6}" font-family="Arial" font-size="8" font-weight="bold"
+        text-anchor="middle" fill="#336699">Straps cross (X pattern) over shoulders</text>
+    </g>
+  `;
+}
+
 /** Build Chest Plate SVG page — the single sewable fabric piece */
 export function buildChestPlate(p: PatternPiece, hw: number): string {
   const cw = inch(p.cut_width);
@@ -92,8 +114,9 @@ export function buildChestPlate(p: PatternPiece, hw: number): string {
 
   const pageW = inch(PAGE_W);
   const pageH = inch(PAGE_H);
+  // Position chest plate in lower-center of page; leave room at top for crossing diagram
   const ox = (pageW - cw) / 2;
-  const oy = (pageH - ch) / 2 + 10; // slight down offset for header room
+  const oy = (pageH - ch) / 2 + 30;
 
   // Outer cutting line path (rounded corners)
   const outerPath = roundedRectPath(ox, oy, cw, ch, r);
@@ -103,10 +126,17 @@ export function buildChestPlate(p: PatternPiece, hw: number): string {
   // Strap zones
   const zones = (p.strap_zones ?? []).map(z => strapZone(z, ox, oy, saPx)).join('');
 
+  // Crossing strap diagram above plate
+  const diagCx = ox + cw / 2;
+  const diagCy = oy - 10;
+
   return buildPage(
-    `Piece A — Chest Plate`,
+    `Piece A — Chest Plate (EzyDog Front-Connect Style)`,
     `Cut 1 outer fabric + 1 lining WITH 5/8" SA  |  Cut 1 foam WITHOUT SA  |  Round all corners ${p.corner_radius}"`,
     `
+    <!-- ── Crossing-strap assembly diagram ── -->
+    ${crossingStrapDiagram(diagCx, diagCy, cw * 0.7)}
+
     <!-- Outer cutting line (solid, thick) -->
     <path d="${outerPath}" fill="none" stroke="#000" stroke-width="2.5"/>
 
@@ -119,10 +149,10 @@ export function buildChestPlate(p: PatternPiece, hw: number): string {
     <!-- Strap attachment zones -->
     ${zones}
 
-    <!-- Grain line (vertical center) -->
-    ${grainLine(ox + cw / 2, oy + ch / 2, fh * 0.55)}
+    <!-- Grain line (vertical center, avoid overlap with D-ring zone) -->
+    ${grainLine(ox + cw / 2, oy + ch * 0.75, fh * 0.3)}
 
-    <!-- Center top notch (aligns chest plate center with dog spine) -->
+    <!-- Center top notch -->
     ${notch(ox + cw / 2, oy)}
     <!-- Center bottom notch -->
     ${notch(ox + cw / 2, oy + ch, 180)}
@@ -133,8 +163,8 @@ export function buildChestPlate(p: PatternPiece, hw: number): string {
     ${dim(ox + cw + 28, oy, ox + cw + 28, oy + ch,
       `CUT ${p.cut_height.toFixed(2)}"  (fin. ${p.finished_height.toFixed(2)}")`)}
 
-    <!-- Hardware width reference -->
-    <text x="${ox + cw / 2}" y="${oy + ch / 2 + 32}" font-family="Arial" font-size="8" text-anchor="middle" fill="#888">Webbing width: ${hw}"</text>
+    <!-- Webbing width note -->
+    <text x="${ox + cw / 2}" y="${oy + ch * 0.68}" font-family="Arial" font-size="8" text-anchor="middle" fill="#888">Webbing: ${hw}" wide</text>
 
     ${calibrationSquare(10, 10)}
   `, pageW, pageH);
