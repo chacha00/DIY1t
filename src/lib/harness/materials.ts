@@ -10,86 +10,72 @@ export interface MaterialItem {
 }
 
 export function calculateMaterials(pattern: HarnessPattern): MaterialItem[] {
-  const { pieces, straps, hardware, hardware_width: hw } = pattern;
-  const m = pattern.measurements;
+  const { pieces, straps, hardware_width: hw } = pattern;
 
-  // ── Fabric yardage ────────────────────────────────────────────────────────
-  // Find the two largest pieces and estimate layout on 44/45" wide fabric
-  const saddle = pieces.find(p => p.id === 'A')!;
-  const chest = pieces.find(p => p.id === 'B')!;
-  const tabs = pieces.filter(p => p.id === 'C' || p.id === 'D');
+  // EzyDog chest-plate: ONE sewable piece (Piece A — Chest Plate), webbing straps only
+  const plate = pieces.find(p => p.id === 'A')!;
 
-  // Main fabric: 2× saddle rows + chest + tabs, laid out on 44" wide fabric
-  // We need saddle cut height × 2 (two panels side by side) + chest height + 2" ease
-  const mainFabricInches =
-    saddle.cut_height * 2  // main + lining of saddle
-    + chest.cut_height     // chest plate
-    + tabs.reduce((s, t) => s + t.cut_height * t.quantity, 0)
-    + 4; // ease between cuts
+  // Fabric: outer + lining each need 1× plate cut, with 2" ease between
+  // Laid on 44" wide fabric — plate cut_width fits easily on 44"
+  const fabricInches = plate.cut_height * 2 + 4; // outer + lining + ease
+  const fabricYards = Math.ceil((fabricInches / 36) * 4) / 4;
 
-  const mainFabricYards = Math.ceil((mainFabricInches / 36) * 4) / 4; // round to nearest 1/4 yd
+  // Foam: cut to FINISHED size (no SA), same footprint
+  const foamInches = plate.finished_height + 2;
+  const foamYards = Math.ceil((foamInches / 36) * 4) / 4;
 
-  // Foam: same as main panels but no SA — slightly smaller, same yardage
-  const foamYards = mainFabricYards;
-
-  // Total strap webbing (all straps combined)
-  const totalStrapInches = straps.reduce((s, st) => s + st.length * st.quantity, 0) + 6; // waste
+  // Nylon webbing — sum all strap lengths + 6" waste
+  const totalStrapInches = straps.reduce((s, st) => s + st.length * st.quantity, 0) + 6;
   const totalStrapYards = Math.ceil((totalStrapInches / 36) * 4) / 4;
 
   const items: MaterialItem[] = [
     {
-      name: `Main Fabric (canvas, ripstop, or outdoor upholstery — ${44}" wide)`,
-      amount: `${mainFabricYards} yd`,
-      notes: `Cuts needed: Piece A ×2 (${saddle.cut_width.toFixed(1)}"×${saddle.cut_height.toFixed(1)}"), Piece B ×2 (${chest.cut_width.toFixed(1)}"×${chest.cut_height.toFixed(1)}"), Tabs ×3. Layout on fold saves fabric.`,
-      estimated_cost: `$${(mainFabricYards * 12).toFixed(0)}–$${(mainFabricYards * 20).toFixed(0)}`,
+      name: `Main Fabric (canvas, ripstop, or outdoor upholstery — 44" wide)`,
+      amount: `${fabricYards} yd`,
+      notes: `Cut Piece A ×1 (${plate.cut_width.toFixed(1)}"×${plate.cut_height.toFixed(1)}") for outer. Clip corners to ${plate.corner_radius}" radius. Best results with Cordura nylon or waxed canvas.`,
+      estimated_cost: `$${(fabricYards * 12).toFixed(0)}–$${(fabricYards * 20).toFixed(0)}`,
     },
     {
-      name: `Lining Fabric (nylon or coordinating cotton — ${44}" wide)`,
-      amount: `${mainFabricYards} yd`,
-      notes: `Same cuts as main fabric. Can use contrasting color. Interior-facing; choose something smooth for dog comfort.`,
-      estimated_cost: `$${(mainFabricYards * 8).toFixed(0)}–$${(mainFabricYards * 15).toFixed(0)}`,
+      name: `Lining Fabric (nylon or coordinating cotton — 44" wide)`,
+      amount: `${fabricYards} yd`,
+      notes: `Cut Piece A ×1 (${plate.cut_width.toFixed(1)}"×${plate.cut_height.toFixed(1)}") for lining. Choose smooth fabric for dog comfort — no scratchy textures.`,
+      estimated_cost: `$${(fabricYards * 8).toFixed(0)}–$${(fabricYards * 15).toFixed(0)}`,
     },
     {
-      name: 'ByAnnie Soft and Stable (or similar structured foam)',
-      amount: `${foamYards} yd`,
-      notes: `Cut pieces WITHOUT seam allowance — trace finished-size lines only. Saddle: ${saddle.finished_width.toFixed(1)}"×${saddle.finished_height.toFixed(1)}". Chest: ${chest.finished_width.toFixed(1)}"×${chest.finished_height.toFixed(1)}".`,
+      name: 'Closed-Cell Foam (ByAnnie Soft and Stable or EVA foam, 3–5mm thick)',
+      amount: `${foamYards} yd (or ${(foamYards * 36).toFixed(0)}" cut)`,
+      notes: `Cut to FINISHED size without SA: ${plate.finished_width.toFixed(1)}"×${plate.finished_height.toFixed(1)}". Round corners ${plate.corner_radius}". Do not add seam allowance to foam.`,
       estimated_cost: `$${(foamYards * 14).toFixed(0)}–$${(foamYards * 18).toFixed(0)}`,
     },
     {
       name: `Nylon Webbing — ${hw}" width`,
-      amount: `${totalStrapYards} yd (${(totalStrapYards * 36).toFixed(0)}" total)`,
-      notes: straps.map(s => `${s.name}: cut ${s.quantity}× at ${s.length.toFixed(1)}" each`).join('; ') + '. Melt all cut ends with lighter.',
+      amount: `${totalStrapYards} yd (${totalStrapInches.toFixed(0)}" total)`,
+      notes: straps.map(s => `${s.name}: ${s.quantity}× at ${s.length.toFixed(1)}" each`).join('; ') + '. Seal all cut ends with lighter flame immediately after cutting.',
       estimated_cost: `$${(totalStrapYards * 2).toFixed(0)}–$${(totalStrapYards * 4).toFixed(0)}`,
     },
     {
       name: `Side-Release Buckle — ${hw}"`,
-      amount: '2',
-      notes: 'Plastic or metal side-release. Metal recommended for dogs 50 lb+.',
-      estimated_cost: '$4–$10',
+      amount: '1',
+      notes: 'For girth/belly strap. Metal recommended for dogs 50 lb+. Plastic for smaller dogs.',
+      estimated_cost: '$3–$8',
     },
     {
       name: `Triglide Slide Adjuster — ${hw}"`,
-      amount: '4',
-      notes: '2 for shoulder straps, 2 for belly straps. Allows adjustment after fitting.',
-      estimated_cost: '$4–$8',
+      amount: '3',
+      notes: '1 on each front leg loop (×2) + 1 on girth strap. Allows length adjustment after fitting.',
+      estimated_cost: '$3–$6',
     },
     {
       name: `Welded D-Ring — ${hw}"`,
       amount: '1',
-      notes: 'Must be welded (not cast) for load-bearing leash attachment. Position on back saddle center.',
+      notes: 'Must be welded (not cast) for leash load bearing. Attach at D-RING zone on chest plate.',
       estimated_cost: '$2–$5',
     },
     {
-      name: 'Thread — heavy-duty (upholstery or Tex 70)',
+      name: 'Thread — heavy-duty upholstery (Tex 70 or V-69)',
       amount: '1 spool',
-      notes: 'Match or contrast main fabric. Use for all construction seams. Stitch length 2.5–3mm.',
+      notes: 'For all construction seams and bar-tack stitching. 2.5–3mm stitch length. Nylon or polyester.',
       estimated_cost: '$3–$6',
-    },
-    {
-      name: 'Sew-On Velcro (optional belly closure reinforcement)',
-      amount: '6"',
-      notes: 'Optional backup closure behind buckle for added security. Soft side against dog.',
-      estimated_cost: '$2–$4',
     },
   ];
 
